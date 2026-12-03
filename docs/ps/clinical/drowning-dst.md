@@ -29,6 +29,8 @@ keywords:
     * **Hypothermic arrest is possible**
     * **Circumstances are unusual**
 
+    <strong>DO NOT WAIT UNTIL 30-40 MINUTES</strong>
+
 
 <style>
   .dst-app {
@@ -223,7 +225,7 @@ keywords:
       <h4>Irreversible Death?</h4>
       <p>Assess for any of the following:</p>
       <div style="margin-bottom: 10px;">
-        <div><strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.</div>
+        <div><li><strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.</div></li>
         <div style="margin: 6px 0;"><strong>OR</strong></div>
         <div><strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time &gt; 90 mins WITHOUT any access to air.</div>
         <div style="margin: 6px 0;"><strong>OR</strong></div>
