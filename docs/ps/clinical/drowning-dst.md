@@ -256,6 +256,28 @@ keywords:
   </div>
 </div>
 
+<div class="sub-imm-section">
+  <div class="sub-imm-banner">SUBMERSION vs. IMMERSION</div>
+  <div class="sub-imm-grid">
+    <div class="sub-imm-card">
+      <div class="sub-imm-title submersion">SUBMERSION</div>
+      <div>
+        Mouth &amp; nose below water.<br>
+        Submersion &gt;&gt; hypoxia &gt;&gt; arrest.<br>
+        Usually a primary hypoxic arrest. Hypothermia is protective only if cooling was very rapid (e.g. flash freeze, small child.
+      </div>
+    </div>
+    <div class="sub-imm-card">
+      <div class="sub-imm-title immersion">IMMERSION</div>
+      <div>
+        Body in the water, head / airway above the surface. (life jacket, boat, swimming).<br>
+        Immersion &gt;&gt; cooling &gt;&gt; arrest.<br>
+        Primary hypothermic arrest - may benefit from prolonged resuscitation and ECLS
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 function resetDst() {
   ["step2","step3","step4"].forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -309,28 +331,6 @@ function chooseStep4(ans) {
       </div>`;
   }
 }
-
-<div class="sub-imm-section">
-  <div class="sub-imm-banner">SUBMERSION vs. IMMERSION</div>
-  <div class="sub-imm-grid">
-    <div class="sub-imm-card">
-      <div class="sub-imm-title submersion">SUBMERSION</div>
-      <div>
-        Mouth &amp; nose below water.<br>
-        Submersion &gt;&gt; hypoxia &gt;&gt; arrest.<br>
-        Usually a primary hypoxic arrest. Hypothermia is protective only if cooling was very rapid (e.g. flash freeze, small child.
-      </div>
-    </div>
-    <div class="sub-imm-card">
-      <div class="sub-imm-title immersion">IMMERSION</div>
-      <div>
-        Body in the water, head / airway above the surface. (life jacket, boat, swimming).<br>
-        Immersion &gt;&gt; cooling &gt;&gt; arrest.<br>
-        Primary hypothermic arrest - may benefit from prolonged resuscitation and ECLS
-      </div>
-    </div>
-  </div>
-</div>
 
 </script>
 
