@@ -23,17 +23,12 @@ keywords:
 
 # BCEHS Drowning Cardiac Arrest Decision Support Tool (DST)
 
-!!! warning "CALL CliniCall / EPOS EARLY"
+!!! warning "CALL CLINICALL / EPOS EARLY"
     Water-related cardiac arrest should trigger **early PS / EPOS notification** when:
     
     * **Hypothermic arrest is possible**
     * **Circumstances are unusual**
 
-<div style="margin-bottom: 16px;">
-  <a href="../../assets/BCEHS-Drowning-Cardiac-Arrest-DST.pdf" target="_blank" class="md-button md-button--primary">
-    📄 View Official DST Flowchart (PDF – Nov 2026)
-  </a>
-</div>
 
 <style>
   .dst-app {
@@ -129,28 +124,90 @@ keywords:
   .dst-outcome.cpr { background: #e0f2fe; border: 1px solid #bae6fd; color: #0c4a6e; }
   .dst-outcome.ecls { background: #fef3c7; border: 1px solid #fde68a; color: #78350f; }
   .dst-outcome.rosc { background: #dcfce7; border: 1px solid #bbf7d0; color: #14532d; }
-  .dst-compare {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 12px;
+
+  /* Hypothermic Arrest Prognostication Card */
+  .dst-prog-card {
+    background: #ffffff;
+    border: 1.5px solid #0b2545;
+    border-radius: 8px;
+    overflow: hidden;
     margin: 12px 0;
   }
-  .dst-box {
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 12px;
-    font-size: 14px;
+  .dst-prog-header {
+    background: #0b2545;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 700;
+    font-size: 15px;
+    padding: 10px 14px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
   }
-  .dst-box strong { color: #0b2545; display: block; margin-bottom: 4px; }
-  .dst-prog {
-    background: #fff;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    padding: 14px;
-    margin-top: 12px;
+  .dst-prog-body {
+    padding: 14px 16px;
   }
-  .dst-prog h5 { margin: 0 0 8px 0; color: #0b2545; font-size: 14px; text-transform: uppercase; }
+  .dst-prog-item {
+    margin-bottom: 14px;
+  }
+  .dst-prog-item:last-child {
+    margin-bottom: 0;
+  }
+  .dst-prog-title {
+    color: #003e7e;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.25;
+  }
+  .dst-prog-sub {
+    color: #1b2330;
+    font-size: 13.5px;
+    margin-top: 2px;
+  }
+
+  /* Submersion vs Immersion Section */
+  .sub-imm-section {
+    margin: 24px 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  }
+  .sub-imm-banner {
+    background: #003377;
+    color: #ffffff;
+    text-align: center;
+    font-weight: 600;
+    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+    letter-spacing: 0.4px;
+  }
+  .sub-imm-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .sub-imm-card {
+    background: #ffffff;
+    border: 1.5px solid #003377;
+    border-radius: 6px;
+    padding: 14px 16px;
+    color: #1b2330;
+    font-size: 14.5px;
+    line-height: 1.45;
+  }
+  .sub-imm-title {
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    text-decoration: underline;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .sub-imm-title.submersion {
+    color: #e60000;
+  }
+  .sub-imm-title.immersion {
+    color: #1e90ff;
+  }
 </style>
 
 <div class="dst-app" id="drowningDstApp">
@@ -165,14 +222,13 @@ keywords:
       <span class="dst-step-num">Step 1</span>
       <h4>Irreversible Death?</h4>
       <p>Assess for any of the following:</p>
-      <ul>
-        <strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.
-        <strong>OR
-        <strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time &gt; 90 mins WITHOUT any access to air.
-        <strong>OR
-        <strong>If obvious or prolonged, call CliniCall / EPOS early.</strong>
-
-      </ul>
+      <div style="margin-bottom: 10px;">
+        <div><strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.</div>
+        <div style="margin: 6px 0;"><strong>OR</strong></div>
+        <div><strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time &gt; 90 mins WITHOUT any access to air.</div>
+        <div style="margin: 6px 0;"><strong>OR</strong></div>
+        <div><strong>If obvious or prolonged, call CliniCall / EPOS early.</strong></div>
+      </div>
       <div class="dst-btn-group">
         <button type="button" class="dst-btn red" onclick="chooseStep1('yes')">YES — Criteria Present</button>
         <button type="button" class="dst-btn green" onclick="chooseStep1('no')">NO / UNCERTAIN</button>
@@ -278,6 +334,12 @@ keywords:
   </div>
 </div>
 
+<div style="margin: 16px 0;">
+  <a href="../../assets/BCEHS-Drowning-Cardiac-Arrest-DST.pdf" target="_blank" class="md-button md-button--primary">
+    📄 View Official DST Flowchart (PDF – Nov 2026)
+  </a>
+</div>
+
 <script>
 function resetDst() {
   ["step2","step3","step4"].forEach(id => document.getElementById(id).classList.add("hidden"));
@@ -331,13 +393,9 @@ function chooseStep4(ans) {
       </div>`;
   }
 }
-
 </script>
 
 ---
-
-## Reference Document
-* [BCEHS Drowning Cardiac Arrest Decision Support Tool (PDF – November 2026)](../../assets/BCEHS-Drowning-Cardiac-Arrest-DST.pdf){:target="_blank"}
 
 ## Review Schedule
 
