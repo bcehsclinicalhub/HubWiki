@@ -225,7 +225,7 @@ keywords:
       <h4>Irreversible Death?</h4>
       <p>Assess for any of the following:</p>
       <div style="margin-bottom: 10px;">
-        <div><li><strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.</div></li>
+        <div><strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.</div></li>
         <div style="margin: 6px 0;"><strong>OR</strong></div>
         <div><strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time &gt; 90 mins WITHOUT any access to air.</div>
         <div style="margin: 6px 0;"><strong>OR</strong></div>
@@ -319,19 +319,19 @@ keywords:
   <div class="sub-imm-grid">
     <div class="sub-imm-card">
       <div class="sub-imm-title submersion">SUBMERSION</div>
-      <div>
-        Mouth &amp; nose below water.<br>
-        Submersion &gt;&gt; hypoxia &gt;&gt; arrest.<br>
-        Usually a primary hypoxic arrest. Hypothermia is protective only if cooling was very rapid (e.g. flash freeze, small child.
-      </div>
+      <ul style="margin: 0; padding-left: 1.25rem;">
+        <li>Mouth &amp; nose below water.</li>
+        <li>Submersion &gt;&gt; hypoxia &gt;&gt; arrest.</li>
+        <li>Usually a primary hypoxic arrest. Hypothermia is protective only if cooling was very rapid (e.g. flash freeze, small child).</li>
+      </ul>
     </div>
     <div class="sub-imm-card">
       <div class="sub-imm-title immersion">IMMERSION</div>
-      <div>
-        Body in the water, head / airway above the surface. (life jacket, boat, swimming).<br>
-        Immersion &gt;&gt; cooling &gt;&gt; arrest.<br>
-        Primary hypothermic arrest - may benefit from prolonged resuscitation and ECLS
-      </div>
+      <ul style="margin: 0; padding-left: 1.25rem;">
+        <li>Body in the water, head / airway above the surface (life jacket, boat, swimming).</li>
+        <li>Immersion &gt;&gt; cooling &gt;&gt; arrest.</li>
+        <li>Primary hypothermic arrest – may benefit from prolonged resuscitation and ECLS.</li>
+      </ul>
     </div>
   </div>
 </div>
