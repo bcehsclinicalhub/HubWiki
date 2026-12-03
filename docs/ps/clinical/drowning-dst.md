@@ -21,10 +21,10 @@ keywords:
   - hypothermic
 ---
 
-# Drowning Cardiac Arrest Decision Support Tool (DST)
+# BCEHS Drowning Cardiac Arrest Decision Support Tool (DST)
 
 !!! warning "CALL CliniCall / EPOS EARLY"
-Water-related cardiac arrest should trigger **early PS / EPOS notification** when:
+    Water-related cardiac arrest should trigger **early PS / EPOS notification** when:
     
     * **Hypothermic arrest is possible**
     * **Circumstances are unusual**
@@ -166,11 +166,11 @@ Water-related cardiac arrest should trigger **early PS / EPOS notification** whe
       <h4>Irreversible Death?</h4>
       <p>Assess for any of the following:</p>
       <ul>
-        <li><strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.</li>
-        <li><strong>OR</li>
-        <li><strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time &gt; 90 mins WITHOUT any access to air.</li>
-        <li><strong>OR</li>
-        <li><strong>If obvious or prolonged, call CliniCall / EPOS early.</strong>
+        <strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.
+        <strong>OR
+        <strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time &gt; 90 mins WITHOUT any access to air.
+        <strong>OR
+        <strong>If obvious or prolonged, call CliniCall / EPOS early.</strong>
 
       </ul>
       <div class="dst-btn-group">
@@ -203,15 +203,29 @@ Water-related cardiac arrest should trigger **early PS / EPOS notification** whe
       <span class="dst-step-num">Step 3</span>
       <h4>Potential Hypothermic Cardiac Arrest</h4>
       <p>Is the history consistent with hypothermic cardiac arrest?</p>
-      <div class="dst-compare">
-        <div class="dst-box">
-          <strong>HYPOTHERMIC ARREST PROGNOSTICATION (Mouth &amp; nose below water)</strong>
-          <strong>Core Temperature</strong> &lt; 28C (ie: rectal, esophageal, bladder)<br>
-          <strong>History of asphyxia<br>
-          <strong>Serum potassium measurment</strong><br>
-          <strong>Duration of CPR</strong><br>
-          <strong>Calculate HOPE or ICE Score</strong><br>
-          <strong>History</strong> Submerssion vs. Immersion, timings of events, water temperature. <br>
+      <div class="dst-prog-card">
+        <div class="dst-prog-header">HYPOTHERMIC ARREST PROGNOSTICATION</div>
+        <div class="dst-prog-body">
+          <div class="dst-prog-item">
+            <div class="dst-prog-title">Core Temperature</div>
+            <div class="dst-prog-sub">&lt; 28C (i.e. rectal, esophageal, bladder)</div>
+          </div>
+          <div class="dst-prog-item">
+            <div class="dst-prog-title">History of asphyxia</div>
+          </div>
+          <div class="dst-prog-item">
+            <div class="dst-prog-title">Serum potassium measurment</div>
+          </div>
+          <div class="dst-prog-item">
+            <div class="dst-prog-title">Duration of CPR</div>
+          </div>
+          <div class="dst-prog-item">
+            <div class="dst-prog-title">Calculate HOPE or ICE Score</div>
+          </div>
+          <div class="dst-prog-item">
+            <div class="dst-prog-title">History</div>
+            <div class="dst-prog-sub">Submerssion vs. Immersion, timings of events, water temperature</div>
+          </div>
         </div>
       </div>
       <div class="dst-btn-group">
@@ -295,6 +309,29 @@ function chooseStep4(ans) {
       </div>`;
   }
 }
+
+<div class="sub-imm-section">
+  <div class="sub-imm-banner">SUBMERSION vs. IMMERSION</div>
+  <div class="sub-imm-grid">
+    <div class="sub-imm-card">
+      <div class="sub-imm-title submersion">SUBMERSION</div>
+      <div>
+        Mouth &amp; nose below water.<br>
+        Submersion &gt;&gt; hypoxia &gt;&gt; arrest.<br>
+        Usually a primary hypoxic arrest. Hypothermia is protective only if cooling was very rapid (e.g. flash freeze, small child.
+      </div>
+    </div>
+    <div class="sub-imm-card">
+      <div class="sub-imm-title immersion">IMMERSION</div>
+      <div>
+        Body in the water, head / airway above the surface. (life jacket, boat, swimming).<br>
+        Immersion &gt;&gt; cooling &gt;&gt; arrest.<br>
+        Primary hypothermic arrest - may benefit from prolonged resuscitation and ECLS
+      </div>
+    </div>
+  </div>
+</div>
+
 </script>
 
 ---
