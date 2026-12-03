@@ -1,31 +1,30 @@
 ---
-title: BCEHS Infectious Disease Care Team (IDCT) Activation Threshold Guidance
+title: BCEHS DROWNING CARDIAC ARREST DECISION SUPPORT
 policy_id: 
 version: 1.0
 status: Active
-effective_date: 2026-08-01
-last_reviewed: 2026-08-01
-next_review: 2026-12-31
-owner: Clinical Hub
+effective_date: 2026-12-01
+last_reviewed: 2026-12-01
+next_review: 2028-12-01
+owner: Clinical Practice
 category: Clinical
 
 tags:
   - Clinical
-  - Virus
   - Safety
   - DST
 
 keywords:
-  - HTP
-  - IDCT
-  - EVD
-  - BVD
+  - drowning
+  - submersion
+  - immersion
+  - hypothermic
 ---
 
 # Drowning Cardiac Arrest Decision Support Tool (DST)
 
-!!! danger "EARLY HELP IS KEY — DO NOT WAIT UNTIL 30–40 MINUTES"
-    Water-related cardiac arrest should trigger **early PS / EPOS notification** when:
+!!! warning "CALL CliniCall / EPOS EARLY"
+Water-related cardiac arrest should trigger **early PS / EPOS notification** when:
     
     * **Hypothermic arrest is possible**
     * **Circumstances are unusual**
@@ -168,7 +167,11 @@ keywords:
       <p>Assess for any of the following:</p>
       <ul>
         <li><strong>Reliable signs of death:</strong> rigor mortis, significant decomposition, or major trauma not compatible with life.</li>
-        <li><strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time <strong>&gt; 90 mins WITHOUT any access to air</strong>.</li>
+        <li><strong>OR</li>
+        <li><strong>History of hypoxic brain death:</strong> reliably witnessed <strong>submersion</strong> (not immersion) time &gt; 90 mins WITHOUT any access to air.</li>
+        <li><strong>OR</li>
+        <li><strong>If obvious or prolonged, call CliniCall / EPOS early.</strong>
+
       </ul>
       <div class="dst-btn-group">
         <button type="button" class="dst-btn red" onclick="chooseStep1('yes')">YES — Criteria Present</button>
@@ -180,12 +183,12 @@ keywords:
     <!-- STEP 2 -->
     <div class="dst-step hidden" id="step2">
       <span class="dst-step-num">Step 2</span>
-      <h4>Start High-Quality Resuscitation</h4>
+      <h4>Start CPR</h4>
       <ul>
-        <li><strong>High-quality BLS / ALS CPR</strong></li>
+        <li><strong>High-quality BLS / ALS CPR x 3 rounds</strong></li>
         <li><strong>Prioritize oxygenation / ventilation</strong></li>
         <li><strong>Suction vomit — DO NOT suction foam</strong></li>
-        <li><strong>Early PS / EPOS Support</strong></li>
+        <li><strong>Early CliniCall / EPOS Support</strong></li>
       </ul>
       <p><strong>What is the patient's status?</strong></p>
       <div class="dst-btn-group">
@@ -202,15 +205,13 @@ keywords:
       <p>Is the history consistent with hypothermic cardiac arrest?</p>
       <div class="dst-compare">
         <div class="dst-box">
-          <strong>SUBMERSION (Mouth &amp; nose below water)</strong>
-          Submersion &raquo; hypoxia &raquo; arrest.<br>
-          <em>Usually a primary hypoxic arrest.</em> Hypothermia is protective only if cooling was very rapid (e.g., flash freeze, small child).
-        </div>
-        <div class="dst-box">
-          <strong>IMMERSION (Body in water, head / airway above surface)</strong>
-          Life jacket, boat, or swimming.<br>
-          Immersion &raquo; cooling &raquo; arrest.<br>
-          <em>Primary hypothermic arrest</em> — may benefit from prolonged resuscitation and ECLS.
+          <strong>HYPOTHERMIC ARREST PROGNOSTICATION (Mouth &amp; nose below water)</strong>
+          <strong>Core Temperature</strong> &lt; 28C (ie: rectal, esophageal, bladder)<br>
+          <strong>History of asphyxia<br>
+          <strong>Serum potassium measurment</strong><br>
+          <strong>Duration of CPR</strong><br>
+          <strong>Calculate HOPE or ICE Score</strong><br>
+          <strong>History</strong> Submerssion vs. Immersion, timings of events, water temperature. <br>
         </div>
       </div>
       <div class="dst-btn-group">
@@ -228,19 +229,8 @@ keywords:
         <strong>Immediate Actions:</strong>
         <ul>
           <li><strong>Continue high-quality CPR</strong></li>
-          <li><strong>Mandatory PS / EPOS Consultation</strong></li>
+          <li><strong>Mandatory CliniCall / EPOS Consultation</strong></li>
           <li><strong>Transfer to ECLS Centre (ideally)</strong> or local centre for risk stratification (ECLS vs. local rewarming vs. ToR)</li>
-        </ul>
-      </div>
-      <div class="dst-prog">
-        <h5>Hypothermic Arrest Prognostication Checklist</h5>
-        <ul>
-          <li><strong>Core Temperature:</strong> &lt; 28°C (rectal, esophageal, or bladder)</li>
-          <li><strong>History:</strong> Submersion vs. Immersion, timings of events, water temperature</li>
-          <li><strong>History of asphyxia</strong></li>
-          <li><strong>Duration of CPR</strong></li>
-          <li><strong>Serum potassium measurement</strong> (at receiving facility)</li>
-          <li><strong>Calculate HOPE or ICE Score</strong></li>
         </ul>
       </div>
       <div class="dst-btn-group">
@@ -263,7 +253,7 @@ function chooseStep1(ans) {
     document.getElementById("step1Outcome").innerHTML = `
       <div class="dst-outcome stop">
         <strong>CPR NOT REQUIRED</strong><br>
-        Call PS / EPOS. If obvious or prolonged, call PS / EPOS early.
+        Call CliniCall / EPOS
       </div>`;
   } else {
     document.getElementById("step2").classList.remove("hidden");
@@ -290,7 +280,7 @@ function chooseStep3(ans) {
     document.getElementById("step3Outcome").innerHTML = `
       <div class="dst-outcome stop">
         <strong>Consider Termination of Resuscitation (TOR)</strong><br>
-        In consultation with PS / EPOS and in accordance with the <strong>BCEHS TOR Framework</strong>.
+        In consultation with CliniCall / EPOS and in accordance with the BCEHS TOR Framework.
       </div>`;
   } else {
     document.getElementById("step4").classList.remove("hidden");
