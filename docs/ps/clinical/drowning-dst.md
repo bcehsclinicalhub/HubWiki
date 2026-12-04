@@ -24,7 +24,7 @@ keywords:
 # BCEHS Drowning Cardiac Arrest Decision Support Tool (DST)
 
 !!! warning "CALL CLINICALL / EPOS EARLY"
-    Water-related cardiac arrest should trigger **early PS / EPOS notification** when:
+    Water-related cardiac arrest should trigger **early CliniCall / EPOS notification** when:
     
     * **Hypothermic arrest is possible**
     * **Circumstances are unusual**
