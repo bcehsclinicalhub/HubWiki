@@ -7,9 +7,10 @@
 
 ## ⚡ Quick Links
 !!! info "Quick Navigation"
-    * [HazMat/ HRH Tracking Tool](operational/BCEHS-CBRNE-HRH-Call-Tracker_DB.html){:target="_blank"}
-    * [High Threat Pathogen Tool](clinical/htp-tool/)
+    * [HIGH THREAT PATHOGEN TOOL](clinical/htp-tool/)
     * [IDCT Activation](clinical/htp-idct)
+    * [HazMat/ HRH Tracking Tool](operational/BCEHS-CBRNE-HRH-Call-Tracker_DB.html){:target="_blank"}
+
 ---
 
 ## 🚑 Categories
@@ -23,7 +24,7 @@
 
 ## ⚠️ Critical Alerts
 !!! danger "IDCT Updated"
-    **Aug 7, 2026**: The IDCT Activation Threshold Guidance has been updated. The goal has been to create a workflow that is logical, easy to follow, and clearly outlines roles and steps when one of these calls is identified. Familiarize yourself with this page to be better prepared if a call comes in. [IDCT Activation](clinical/htp-idct).
+    **DEC 20, 2026**: The HTP screening tool AND IDCT Activation Threshold Guidance have been updated. The goal has been to create a workflow that is logical, easy to follow, and clearly outlines roles and steps when one of these calls is identified. See links above.
 
 
 ## ⚕️ Important Updates

@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBRN Challenge — Paramedic Specialist Edition</title>
+<style>
+  :root{
+    --bg:#0d1520; --panel:#152232; --panel2:#1c2d42; --line:#2a3f58;
+    --text:#e8eef5; --muted:#93a6bd; --hz:#f5c518; --red:#d7263d; --green:#2fbf71;
+    --bronze:#cd7f32; --silver:#c0c7d1; --gold:#f2c14e; --master:#b388ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(circle at 20% 0%,#1a2b42 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 24px 40px}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .trefoil{width:54px;height:54px;flex:none}
+  h1{margin:0;font-size:30px;letter-spacing:.5px}
+  h1 span{color:var(--hz)}
+  .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .hazstripe{height:8px;border-radius:4px;margin:0 0 22px;
+     background:repeating-linear-gradient(135deg,var(--hz) 0 16px,#111 16px 32px)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px;
+        box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+  h2{margin:0 0 12px;font-size:20px}
+  h3{margin:0 0 10px;font-size:17px;color:var(--hz);text-transform:uppercase;letter-spacing:1px}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  input[type=text]{width:100%;padding:12px 14px;font-size:18px;border-radius:10px;border:1px solid var(--line);
+        background:#0f1a27;color:var(--text);outline:none}
+  input[type=text]:focus{border-color:var(--hz)}
+  button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:12px 20px;font-weight:600}
+  .btn{background:var(--hz);color:#111}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn2{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .btn2:hover{color:var(--text);border-color:var(--muted)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .mt{margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .empty{color:var(--muted);font-style:italic;padding:14px 0}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#111}
+  .b-Recruit{background:#5b6b7f;color:#fff}.b-Bronze{background:var(--bronze)}.b-Silver{background:var(--silver)}
+  .b-Gold{background:var(--gold)}.b-Master{background:var(--master)}
+  ul.levels{list-style:none;padding:0;margin:0}
+  ul.levels li{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--muted);font-size:15px}
+  ul.levels li b{color:var(--text)}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--muted);font-size:14px}
+  .prog{height:8px;background:#0f1a27;border-radius:4px;overflow:hidden;margin-bottom:18px}
+  .prog > div{height:100%;background:var(--hz);width:0;transition:width .3s}
+  .chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;
+        font-size:13px;color:var(--hz);margin-bottom:12px}
+  .q{font-size:21px;font-weight:600;margin:0 0 18px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel2);color:var(--text);
+       border:2px solid var(--line);padding:13px 16px;font-weight:500}
+  .opt:hover:not(:disabled){border-color:var(--hz)}
+  .opt .k{flex:none;width:28px;height:28px;border-radius:7px;background:#0f1a27;display:grid;place-items:center;
+          font-weight:700;color:var(--hz);font-size:14px}
+  .opt.correct{border-color:var(--green);background:#173a2b}
+  .opt.wrong{border-color:var(--red);background:#3a1a22}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:16px;padding:14px 16px;border-radius:10px;border-left:5px solid var(--green);background:#13291f;display:none}
+  .fb.bad{border-left-color:var(--red);background:#2b141a}
+  .fb b{display:block;margin-bottom:4px}
+  .big{font-size:54px;font-weight:800;margin:6px 0}
+  .center{text-align:center}
+  .medal{width:120px;height:120px;margin:6px auto 4px;border-radius:50%;display:grid;place-items:center;font-weight:900;
+         font-size:15px;color:#111;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
+  .review{max-height:420px;overflow:auto;padding-right:6px}
+  .rv{border-bottom:1px solid var(--line);padding:10px 0}
+  .rv .rq{font-weight:600}
+  .rv .ra{color:var(--green);margin:4px 0}
+  .rv .re{color:var(--muted);font-size:15px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+  .hidden{display:none!important}
+  kbd{background:#0f1a27;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
+
+  /* ===== Victory strut animation ===== */
+  #rrAnim{margin:4px auto 2px;max-width:640px}
+  #rrAnim svg{width:100%;height:auto;display:block}
+  .strutTitle{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .tech{animation:strutWalk 7s cubic-bezier(.45,0,.55,1) infinite}
+  .techBob{animation:bob .62s ease-in-out infinite}
+  .limb{transform-box:fill-box;transform-origin:50% 0%}
+  .armL{animation:swingA .62s ease-in-out infinite alternate}
+  .armR{animation:swingB .62s ease-in-out infinite alternate}
+  .legL{animation:swingB .62s ease-in-out infinite alternate}
+  .legR{animation:swingA .62s ease-in-out infinite alternate}
+  .bower{transform-box:fill-box;transform-origin:50% 100%}
+  .bowR{animation:bowRight 3.5s ease-in-out infinite}
+  .bowL{animation:bowLeft 3.5s ease-in-out infinite}
+  .spark{animation:sparkle 1.6s ease-in-out infinite}
+  .conf{transform-box:fill-box;transform-origin:50% 50%;animation:confFall 3.2s linear infinite}
+  @keyframes strutWalk{
+    0%{transform:translateX(-105px) scaleX(1)}
+    46%{transform:translateX(105px) scaleX(1)}
+    50%{transform:translateX(105px) scaleX(-1)}
+    96%{transform:translateX(-105px) scaleX(-1)}
+    100%{transform:translateX(-105px) scaleX(1)}
+  }
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+  @keyframes swingA{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+  @keyframes swingB{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+  @keyframes bowRight{0%,18%,72%,100%{transform:rotate(0deg)}34%,56%{transform:rotate(34deg)}}
+  @keyframes bowLeft{0%,18%,72%,100%{transform:rotate(0deg)}34%,56%{transform:rotate(-34deg)}}
+  @keyframes sparkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes confFall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}
+    12%{opacity:1}85%{opacity:1}100%{transform:translateY(135px) rotate(540deg);opacity:0}}
+  @media (prefers-reduced-motion: reduce){
+    .tech,.techBob,.armL,.armR,.legL,.legR,.bowR,.bowL,.spark,.conf{animation:none}
+    .bower{transform:rotate(0)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="trefoil" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#f5c518"/>
+      <g fill="#111">
+        <circle cx="50" cy="50" r="7"/>
+        <path d="M50 50 L36 26 A28 28 0 0 1 64 26 Z"/>
+        <path d="M50 50 L78 50 A28 28 0 0 1 64 74.2 Z"/>
+        <path d="M50 50 L36 74.2 A28 28 0 0 1 22 50 Z"/>
+      </g>
+      <circle cx="50" cy="50" r="11" fill="none" stroke="#f5c518" stroke-width="4"/>
+    </svg>
+    <div>
+      <h1>CBRN <span>Challenge</span></h1>
+      <div class="sub">Paramedic Specialist Edition · 100 questions · 4 rounds</div>
+    </div>
+  </header>
+  <div class="hazstripe"></div>
+
+  <!-- START SCREEN -->
+  <section id="scrStart">
+    <div class="grid2">
+      <div class="card">
+        <h3>New Game</h3>
+        <label for="playerName">Enter your name</label>
+        <input id="playerName" type="text" maxlength="28" placeholder="e.g. J. Smith, PS 287" autocomplete="off">
+        <div class="row mt"><button id="btnStart" class="btn" disabled>Start Round 1 ▸</button></div>
+        <div class="mt">
+          <h3 style="margin-top:18px">How it works</h3>
+          <ul class="levels">
+            <li><span class="badge b-Bronze">BRONZE</span> Pass Round 1 &mdash; Fundamentals</li>
+            <li><span class="badge b-Silver">SILVER</span> Pass Round 2 &mdash; Field application</li>
+            <li><span class="badge b-Gold">GOLD</span> Pass Round 3 &mdash; Gas monitoring &amp; complex care</li>
+            <li><span class="badge b-Master">CBRN MASTER</span> Pass Round 4 &mdash; all 100 questions</li>
+          </ul>
+          <p class="muted small">Each round is 25 questions. Score <b id="passTxt"></b> or better to unlock the next round.
+            Every answer shows the teaching point. Use keys <kbd>1</kbd>–<kbd>4</kbd> to answer and <kbd>Enter</kbd> for next.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Top 10 Scores</h3>
+        <div id="lbWrap"></div>
+        <div class="row mt" style="justify-content:flex-end">
+          <button id="btnSound" class="btn2 small">Sound: on</button>
+          <button id="btnReset" class="btn2 small">Reset leaderboard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROUND INTRO -->
+  <section id="scrIntro" class="hidden">
+    <div class="card center">
+      <div class="muted" id="introKicker"></div>
+      <div class="big" id="introTitle"></div>
+      <p id="introDesc" class="muted"></p>
+      <button id="btnBeginRound" class="btn mt">Begin ▸</button>
+    </div>
+  </section>
+
+  <!-- QUESTION -->
+  <section id="scrQ" class="hidden">
+    <div class="topbar">
+      <div id="qRound"></div>
+      <div id="qScore"></div>
+      <button id="btnQuit" class="btn2 small">End game</button>
+    </div>
+    <div class="prog"><div id="progBar"></div></div>
+    <div class="card">
+      <span class="chip" id="qCat"></span>
+      <p class="q" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb"></div>
+      <div class="row mt" style="justify-content:flex-end"><button id="btnNext" class="btn hidden">Next ▸</button></div>
+    </div>
+  </section>
+
+  <!-- ROUND RESULT -->
+  <section id="scrRound" class="hidden">
+    <div class="card center">
+      <div class="muted" id="rrKicker"></div>
+      <div class="big" id="rrScore"></div>
+      <div id="rrAnim"></div>
+      <div id="rrMedal"></div>
+      <p id="rrMsg"></p>
+      <div class="row mt" style="justify-content:center">
+        <button id="btnContinue" class="btn">Continue ▸</button>
+        <button id="btnFinish" class="btn2">Finish &amp; record score</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL -->
+  <section id="scrEnd" class="hidden">
+    <div class="grid2">
+      <div class="card center">
+        <div class="muted">Final result for</div>
+        <h2 id="endName" style="margin:4px 0 0"></h2>
+        <div id="endMedal"></div>
+        <div class="big" id="endScore"></div>
+        <div class="muted" id="endMeta"></div>
+        <p id="endPlace"></p>
+        <div class="row mt" style="justify-content:center">
+          <button id="btnAgain" class="btn">Back to start</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Review — questions missed</h3>
+        <div class="review" id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Training aid only. Field care follows BCEHS clinical practice guidelines, medical oversight and your employer's procedures.
+    Isolation distances reference ERG 2024 for the initial phase of transport incidents.<br>
+    MacMillan 1st Response Training Inc. · Haz&bull;Mat · Rescue · Fire
+  </footer>
+</div>
+
+<script>
+/* ================= SETTINGS ================= */
+const PASS_MARK = 20;           // correct answers out of 25 needed to unlock next round
+const LB_KEY = "cbrnChallenge.leaderboard.v1";
+
+const ROUNDS = [
+  {lvl:1, name:"Bronze", cls:"Bronze", desc:"Fundamentals: chemical properties, PPE, decon basics, ERG navigation, toxidromes, radiation and biological basics."},
+  {lvl:2, name:"Silver", cls:"Silver", desc:"Field application: case studies with limited PPE, chemical suicide scenes, ERG distances and antidotes."},
+  {lvl:3, name:"Gold",   cls:"Gold",   desc:"Basic gas monitoring, ERG Table 1 & 3, complex patients, radiological sources and biological agents."},
+  {lvl:4, name:"CBRN Master", cls:"Master", desc:"Advanced gas monitoring, high-consequence scenarios, advanced antidotes and radiation dose decisions."}
+];
+
+/* ================= QUESTION BANK =================
+   l = round (1-4), c = category, q = question,
+   a = answers (FIRST answer is the correct one; order is shuffled in play), e = teaching point */
+const Q = [
+/* ---------- ROUND 1 : BRONZE ---------- */
+{l:1,c:"Chemical Properties",q:"Chlorine has a vapour density of about 2.5. What does that tell you on scene?",
+ a:["It is heavier than air and will collect in low areas such as ditches, basements and stairwells","It is lighter than air and will rise and disperse quickly","It will float on water","It is flammable over a wide range"],
+ e:"Vapour density compares a gas to air (air = 1). Above 1 sinks and pools in low areas; below 1 rises. Stage uphill and avoid low ground with chlorine, H₂S (1.19) and propane."},
+{l:1,c:"Chemical Properties",q:"Ammonia is highly water-soluble. Where does it mainly injure the body, and what does that mean for warning properties?",
+ a:["Upper airway, eyes and mucous membranes — immediate burning gives early warning","Deep lung only — symptoms are delayed 12–24 hours","Skin only — it is not an inhalation hazard","Liver and kidneys — no early symptoms"],
+ e:"Highly soluble irritants (ammonia, HCl, SO₂) dissolve in the moist upper airway and eyes, so victims usually flee early. Low-solubility gases like phosgene reach the alveoli with little warning."},
+{l:1,c:"Chemical Properties",q:"What does IDLH stand for?",
+ a:["Immediately Dangerous to Life or Health","Inhalation Dose Limit for Humans","Industrial Danger Level — High","Initial Decontamination Line Hazard"],
+ e:"IDLH is an atmosphere that poses an immediate threat to life, could cause irreversible effects, or would impair the ability to escape. Air-purifying respirators are not used in IDLH atmospheres."},
+{l:1,c:"Chemical Properties",q:"A patient mixed bleach with an acidic toilet bowl cleaner in a small bathroom. Which gas was most likely released?",
+ a:["Chlorine","Carbon monoxide","Methane","Nitrogen"],
+ e:"Hypochlorite + acid liberates chlorine gas. Bleach + ammonia produces chloramines. Both are common household irritant-gas calls."},
+{l:1,c:"PPE",q:"What protection does an N95 respirator give against chlorine gas?",
+ a:["None — N95s filter particles only, not gases or vapours","Full protection for up to 30 minutes","Protection only if worn with safety glasses","Protection only below the IDLH"],
+ e:"N95 filters capture particles (≥95% efficiency). They do nothing for gases or vapours and do not supply oxygen. They are for biological aerosols and dusts."},
+{l:1,c:"PPE",q:"What does a P100 filter rating mean?",
+ a:["At least 99.97% filter efficiency and oil-proof","100% protection from all gases and vapours","Rated for 100 minutes of use","Approved for oxygen-deficient atmospheres"],
+ e:"N = not oil resistant, R = oil resistant, P = oil proof. The 100 series is 99.97% efficient. P100 filters are magenta and still give no gas or vapour protection on their own."},
+{l:1,c:"PPE",q:"Which respiratory protection gives the highest level of protection?",
+ a:["Pressure-demand SCBA","Full-face air-purifying respirator","Loose-fitting PAPR hood","Fit-tested N95"],
+ e:"Pressure-demand SCBA has an assigned protection factor of 10,000 and is required for IDLH, unknown or oxygen-deficient atmospheres."},
+{l:1,c:"PPE",q:"When must an air-purifying respirator (half-face, full-face or PAPR) NOT be used?",
+ a:["In oxygen-deficient (below 19.5%), IDLH or unknown atmospheres","When the contaminant is a dust","When the user has been fit tested","When the cartridge matches the contaminant"],
+ e:"APRs only clean the air that is there. They supply no oxygen and need a known contaminant, a known concentration below the cartridge limits, and enough oxygen."},
+{l:1,c:"Decontamination",q:"What is the single most effective first step in patient decontamination?",
+ a:["Removing the patient's clothing","Scrubbing the skin with a stiff brush","Applying full-strength bleach","Waiting for a hazmat team before doing anything"],
+ e:"Disrobing removes most contamination (commonly cited as 80–90%). Remove clothing out to the underwear, cut away from the face, bag it and label it."},
+{l:1,c:"Decontamination",q:"In which zone is the decontamination corridor set up?",
+ a:["Warm zone (contamination reduction zone)","Hot zone (exclusion zone)","Cold zone (support zone)","Inside the ambulance"],
+ e:"Decon happens in the warm zone between hot and cold. Patients should not reach the cold zone, ambulances or hospital until they have been decontaminated."},
+{l:1,c:"Decontamination",q:"A worker has a chemical splash to both eyes. What is the correct first action?",
+ a:["Remove contact lenses if easy and irrigate immediately with copious water for at least 15 minutes","Cover both eyes and transport without irrigation","Neutralize with vinegar or baking soda","Irrigate for 1 minute, then reassess"],
+ e:"Start irrigation immediately and continue en route. Alkalis penetrate deeper and usually need longer irrigation. Never try to neutralize in the eye."},
+{l:1,c:"ERG 2024",q:"In the ERG, which coloured section lists materials by their 4-digit UN/ID number?",
+ a:["Yellow","Blue","Orange","Green"],
+ e:"Yellow = ID number order. Blue = alphabetical by name. Orange = response guides. Green = initial isolation and protective action distances (Tables 1–3). White = instructions, placards and general information."},
+{l:1,c:"ERG 2024",q:"An ID number in the yellow or blue pages is highlighted green. What does that mean?",
+ a:["It is a toxic-by-inhalation (TIH) material, a CW agent, or a water-reactive material that produces toxic gas — go to Table 1","It is not regulated","It is a flammable liquid","It only needs the orange guide"],
+ e:"Highlighted entries have isolation and protective action distances in the green Table 1. If there is no fire, use Table 1 distances; if there is a fire, use the evacuation distances in the orange guide."},
+{l:1,c:"ERG 2024",q:"How should you approach any suspected hazmat incident?",
+ a:["Upwind, uphill and upstream","Downwind for better visibility","From the direction of the fastest route","Directly, to get to patients quickly"],
+ e:"Approach with the wind at your back, from higher ground and upstream of runoff. Use binoculars and stop at a safe distance to identify the hazard."},
+{l:1,c:"ERG 2024",q:"In ERG Table 1, what counts as a \"small spill\"?",
+ a:["About 208 litres (55 US gallons) or less","Less than 20 litres","Anything from a single vehicle","Less than 1000 litres"],
+ e:"Small spill: a single small package (up to about 208 L / 55 US gal), a small cylinder, or a small leak from a large package. Large spill: a large package or many small packages."},
+{l:1,c:"Toxidromes",q:"Salivation, lacrimation, urination, defecation, GI upset, emesis and miosis (SLUDGEM) describe which toxidrome?",
+ a:["Cholinergic (organophosphates, carbamates, nerve agents)","Anticholinergic","Sympathomimetic","Opioid"],
+ e:"Excess acetylcholine. Remember the killer B's: bradycardia, bronchorrhea and bronchospasm. These kill through the airway, so secretions are the treatment target."},
+{l:1,c:"Toxidromes",q:"Which group of signs best describes the opioid toxidrome?",
+ a:["Pinpoint pupils, respiratory depression and decreased level of consciousness","Dilated pupils, hyperthermia and dry flushed skin","Tachycardia, diaphoresis and agitation","Excess secretions, fasciculations and seizures"],
+ e:"Treat with airway support and ventilation first, then naloxone. Remember that cholinergic poisoning also causes miosis, but with wet secretions."},
+{l:1,c:"Treatment",q:"A family has headaches and nausea; CO is suspected. Their SpO₂ reads 99%. What do you do?",
+ a:["Give high-flow oxygen by non-rebreather regardless of SpO₂ — standard pulse oximetry cannot tell carboxyhemoglobin from oxyhemoglobin","Withhold oxygen because saturation is normal","Give oxygen only if SpO₂ drops below 94%","Use a nasal cannula at 2 L/min"],
+ e:"Standard SpO₂ reads falsely normal in CO poisoning. Use SpCO co-oximetry if available. High-flow O₂ shortens the CO half-life; consider hyperbaric referral per medical oversight."},
+{l:1,c:"Treatment",q:"A worker has an alkali (caustic soda) splash to the arm. What is the best field treatment?",
+ a:["Remove contaminated clothing and irrigate with large volumes of water for a prolonged period","Neutralize with an acid such as vinegar","Apply a dry dressing and transport","Apply burn gel immediately without irrigation"],
+ e:"Alkalis cause liquefaction necrosis and keep penetrating. Prolonged, copious irrigation is the treatment. Neutralizing causes heat and delays irrigation."},
+{l:1,c:"Radiological / Nuclear",q:"What are the three basic principles of radiation protection?",
+ a:["Time, distance and shielding","Gloves, gown and mask","Isolate, deny entry and evacuate","Rinse, wipe and rinse"],
+ e:"Minimize time near the source, maximize distance and put mass between you and the source. Distance is usually the easiest and most effective."},
+{l:1,c:"Radiological / Nuclear",q:"A trauma patient may be contaminated with radioactive material. According to ERG radioactive guides, what is the priority?",
+ a:["Medical problems take priority over radiological concerns","Full decontamination before any care","Wait for a radiation survey before touching the patient","Transport without treatment to limit exposure"],
+ e:"ERG 2024 radioactive guides say medical problems take priority. Contaminated patients rarely pose a significant hazard to properly gowned and gloved providers. Treat life threats, then decon."},
+{l:1,c:"Biological",q:"Can inhalational anthrax spread from person to person?",
+ a:["No — it is not contagious between people; standard precautions are enough","Yes — airborne precautions with N95 are required","Yes — droplet precautions are required","Only through blood contact"],
+ e:"Anthrax spores cause disease when inhaled, ingested or through broken skin, but patients with inhalational anthrax do not transmit it. Standard precautions apply."},
+{l:1,c:"Biological",q:"What respiratory protection is needed for a patient with suspected measles or active pulmonary TB?",
+ a:["A fit-tested N95 (or higher) — airborne precautions","A surgical mask on the paramedic only","No mask is needed if you are vaccinated","Safety glasses only"],
+ e:"Measles and TB are airborne. Wear a fit-tested N95 or higher, put a surgical mask on the patient if tolerated, and notify the receiving facility."},
+{l:1,c:"WorkSafeBC Regulation",q:"Under WorkSafeBC OHS Regulation Part 8, when must a tight-fitting respirator be fit tested?",
+ a:["Before it is first issued, and at least annually after that","Only once, when hired","Every five years","Only if the worker asks for it"],
+ e:"Section 8.40 requires a fit test showing an effective seal before a tight-fitting respirator is issued, repeated at least annually and when anything changes the fit. Each make, model and size needs its own fit test."},
+{l:1,c:"WorkSafeBC Regulation",q:"A paramedic believes a task would create an undue hazard. Under OHS Regulation section 3.12, what is the first step?",
+ a:["Immediately report the unsafe condition to their supervisor or employer","Walk off the job without telling anyone","Phone the media","Finish the task, then file a complaint"],
+ e:"Section 3.12 lets a worker refuse unsafe work. The worker must first report it to the supervisor or employer, who must investigate. WorkSafeBC can be called in if the matter is not resolved."},
+
+/* ---------- ROUND 2 : SILVER ---------- */
+{l:2,c:"Case Study",q:"A farm worker collapsed in a liquid manure pit. A co-worker who went in to help is also down. You have nitrile gloves and an N95. What do you do?",
+ a:["Do not enter; stay out of the pit area, call fire/rescue for SCBA, and prepare to treat once victims are removed","Enter quickly while holding your breath","Enter wearing your N95 because the exposure will be short","Lower yourself in on a rope with an N95"],
+ e:"Manure pits produce H₂S, CO₂, ammonia and methane and are often oxygen-deficient. The second victim is the classic warning. An N95 gives no gas protection and no oxygen. This is a confined space: no entry without SCBA, monitoring and a rescue team."},
+{l:2,c:"Case Study",q:"At a recreation centre, pool chemicals were mixed. Ten coughing patients walk out to the parking lot. You have N95s, nitrile gloves and eye protection. Best approach?",
+ a:["Set up triage upwind in the cold zone, have patients remove outer clothing, irrigate eyes and skin as needed, and give O₂ and bronchodilators","Enter the pump room to find the source","Load all patients into one ambulance immediately","Wait for hazmat before assessing anyone"],
+ e:"Calcium hypochlorite + acid releases chlorine. Patients who walked out are your priority. Treat at the edge of the hazard, upwind, without entering. Your N95 offers no gas protection, so don't go near the source."},
+{l:2,c:"Case Study",q:"You are first on scene at a tanker rollover with a 1017 placard (chlorine). No smoke or fire is visible. What is your immediate action under ERG Guide 124?",
+ a:["Stop well back upwind and isolate the area at least 100 m in all directions as an immediate precaution, then check Table 1/3","Approach to read the shipping papers","Park 25 m away downwind","Isolate 10 m and begin patient care"],
+ e:"Guide 124's immediate precautionary measure is at least 100 m (330 ft) in all directions. Chlorine is highlighted, so Table 1 (small spill) or Table 3 (large spill by container type) gives protective action distances."},
+{l:2,c:"ERG 2024",q:"ERG 2024 Table 1 lists chlorine (small spill). Which set of distances is correct?",
+ a:["Isolate 60 m; protect downwind 0.3 km by day and 1.4 km at night","Isolate 30 m; protect downwind 0.1 km by day and 0.2 km at night","Isolate 100 m; protect downwind 1 km by day and night","Isolate 400 m; protect downwind 5 km by day and 11 km at night"],
+ e:"ERG 2024 chlorine small spill: first isolate 60 m (200 ft), then protect downwind 0.3 km (0.2 mi) by day and 1.4 km (0.9 mi) at night. Large chlorine spills use Table 3."},
+{l:2,c:"ERG 2024",q:"Why are ERG protective action distances larger at night?",
+ a:["Stable night air (inversions, light wind) mixes less, so the plume stays concentrated longer","More people are outside at night","Chemicals are more toxic in the dark","Emergency crews take longer to arrive"],
+ e:"Daytime sun heats the ground and mixes the air, diluting plumes. At night, stable conditions keep toxic clouds concentrated and moving along the ground much farther."},
+{l:2,c:"ERG 2024",q:"A gasoline tanker (Guide 128) is leaking with no fire. What is the immediate precautionary isolation distance?",
+ a:["At least 50 m in all directions","At least 10 m","At least 800 m","At least 1600 m"],
+ e:"Guide 128: isolate at least 50 m (150 ft) in all directions. For a large spill, consider initial downwind evacuation of at least 300 m. If a tank is involved in a fire, isolate 800 m (½ mile) in all directions."},
+{l:2,c:"ERG 2024",q:"A truck carries a \"DANGEROUS\" placard and no other information is available. Which ERG guide do you use?",
+ a:["Guide 111 — Mixed Load/Unidentified Cargo","Guide 128","Guide 171","Do not use the ERG until the product is identified"],
+ e:"Guide 111 covers mixed loads and unidentified cargo. Use it until the material is identified, then switch to the specific guide."},
+{l:2,c:"Chemical Suicide",q:"A car is parked in a lot with the windows taped and a note on the glass: \"Toxic gas — do not open — call hazmat.\" Someone is slumped inside. What do you do?",
+ a:["Back away upwind, keep everyone back, do not open the doors or break windows, and request fire/hazmat and police","Break the window to ventilate and pull the patient out","Open the door and check for a pulse","Pop the trunk to ventilate the car"],
+ e:"This is a classic chemical suicide scene (often H₂S, sometimes HCN). Opening the car can release lethal concentrations and create more victims. Entry and ventilation need SCBA and monitoring."},
+{l:2,c:"Chemical Suicide",q:"Bystanders at a suicide-car scene smelled rotten eggs at first but now say the smell is gone. What does this mean?",
+ a:["It may mean olfactory fatigue at high H₂S levels, not that the gas has cleared — the danger may be greater","The gas has dispersed and the scene is safe","The chemical has been neutralized","The smell was probably sewage and not dangerous"],
+ e:"H₂S quickly paralyzes the sense of smell (olfactory fatigue starts around 100 ppm, which is also the NIOSH IDLH). Smell is never a reliable warning. Only a calibrated monitor can tell you the concentration."},
+{l:2,c:"Decontamination",q:"Current mass decon guidance (e.g., PRISM) says most chemical exposures are best managed by:",
+ a:["Disrobing, then dry decon (blotting with absorbent material), and wet decon for caustics or ongoing symptoms","Immediate high-pressure hosing of all patients","Bleach solution on all skin","Waiting until hospital arrival"],
+ e:"\"Remove, remove, remove.\" Disrobe and blot dry first for most agents. Use wet decon (ideally low-pressure, high-volume, lukewarm water) for caustic or corrosive agents or when symptoms continue."},
+{l:2,c:"Decontamination",q:"Your patient was exposed to an organophosphate and you now notice a strong solvent odour in the ambulance. What should you do?",
+ a:["Open windows, run exhaust fans on high, bag the patient's clothing, minimize contact with vomit, and notify the hospital","Close all windows to contain the vapour","Switch to recirculated air","Ignore it — vapours are harmless in a moving vehicle"],
+ e:"Off-gassing from clothing, skin and vomit has caused secondary exposures in crews and ED staff. Ventilate, decon before transport where possible, and pre-alert the hospital so staff are ready."},
+{l:2,c:"PPE",q:"What best describes Level B protection?",
+ a:["SCBA with chemical splash-protective clothing","Fully encapsulating vapour-tight suit with SCBA","Air-purifying respirator with splash suit","Regular work uniform"],
+ e:"Level A: highest skin and respiratory protection (vapour-tight suit + SCBA). Level B: highest respiratory protection with less skin protection (SCBA + splash suit). Level C: APR + splash suit. Level D: work uniform."},
+{l:2,c:"PPE",q:"What are the typical assigned protection factors (APF) for a half-face and a full-face air-purifying respirator?",
+ a:["Half-face 10; full-face 50","Half-face 50; full-face 1000","Half-face 100; full-face 10,000","Both are 5"],
+ e:"The APF is how much the respirator reduces exposure when properly fitted. Half-face APR 10, full-face APR 50, loose-fitting PAPR 25, tight-fitting full-face PAPR 1000, pressure-demand SCBA 10,000."},
+{l:2,c:"PPE",q:"You pick up a cartridge with a magenta label. What does that colour indicate?",
+ a:["P100 particulate filter","Organic vapour","Acid gas","Ammonia/methylamine"],
+ e:"Common NIOSH colours: magenta = P100, black = organic vapour, white = acid gas, green = ammonia/methylamine. Cartridges must match the hazard and have a change schedule."},
+{l:2,c:"Treatment",q:"A farmer with organophosphate poisoning is getting atropine. What is the main clinical endpoint for atropine dosing?",
+ a:["Drying of bronchial secretions and easier breathing","Pupils returning to normal size","Heart rate above 140","Resolution of muscle fasciculations"],
+ e:"Titrate atropine to dry secretions and improved ventilation. Large cumulative doses may be needed. Atropine does not fix nicotinic effects (weakness, fasciculations) — that is the role of oximes."},
+{l:2,c:"Treatment",q:"What is the preferred antidote for suspected cyanide poisoning (e.g., smoke inhalation with collapse)?",
+ a:["Hydroxocobalamin (Cyanokit)","Naloxone","Atropine","Flumazenil"],
+ e:"Hydroxocobalamin binds cyanide to form cyanocobalamin (vitamin B12), which is excreted in urine. It is safe in smoke inhalation because it does not cause methemoglobinemia like nitrites do."},
+{l:2,c:"Treatment",q:"A worker splashed dilute hydrofluoric acid (wheel/rust cleaner) on their fingers. Pain is severe but the skin looks almost normal. Best treatment?",
+ a:["Irrigate, then apply calcium gluconate gel, and monitor for hypocalcemia and dysrhythmias","Reassure — the skin looks fine so the injury is minor","Apply ice and transport only","Neutralize with sodium bicarbonate paste"],
+ e:"HF penetrates and binds calcium and magnesium. Pain out of proportion to what you see is the hallmark. Calcium gluconate gel (commonly 2.5%) binds fluoride. Even small exposures can cause systemic hypocalcemia."},
+{l:2,c:"Toxidromes",q:"Both anticholinergic and sympathomimetic patients are tachycardic, hyperthermic and have dilated pupils. Which finding best separates them?",
+ a:["Skin: dry in anticholinergic, sweaty in sympathomimetic","Blood pressure","Pupil size","Level of agitation"],
+ e:"\"Hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter\" — anticholinergics block sweating. Stimulants (cocaine, amphetamines) cause heavy sweating."},
+{l:2,c:"Toxidromes",q:"A welder inhaled fumes and felt fine at the scene, but 8 hours later developed severe shortness of breath. Which irritant pattern fits?",
+ a:["Low water-solubility gas (e.g., phosgene, nitrogen dioxide) causing delayed pulmonary edema","High-solubility gas causing immediate upper-airway burns","Simple asphyxiant","Cholinergic toxidrome"],
+ e:"Low-solubility gases reach the alveoli with few early symptoms, then cause pulmonary edema hours later. Exposed patients need observation and rest even if they look well at first."},
+{l:2,c:"Chemical Properties",q:"Ammonia gas has a vapour density of about 0.6, but a large anhydrous ammonia release often forms a low, white, ground-hugging cloud. Why?",
+ a:["The cold, liquefied release forms a dense aerosol and fog that stays low until it warms","Ammonia is heavier than air at all temperatures","The cloud is smoke from a fire","Ammonia reacts with nitrogen in air"],
+ e:"Pressurized liquid ammonia flashes to a very cold mix of vapour and droplets that pulls in moisture and acts heavier than air. Don't assume a \"lighter than air\" gas will simply rise away."},
+{l:2,c:"Radiological / Nuclear",q:"Alpha particles are stopped by a sheet of paper or the outer layer of skin. When are they most dangerous?",
+ a:["When inhaled, ingested or in wounds (internal contamination)","When standing 10 m from an unshielded source","Only when they pass through lead shielding","Never — alpha is harmless"],
+ e:"Alpha emitters (e.g., americium-241, plutonium) are mainly an internal hazard. Respiratory protection and wound decon matter. Beta needs plastic or aluminum shielding; gamma needs dense material such as lead or concrete."},
+{l:2,c:"Radiological / Nuclear",q:"You double your distance from a gamma point source. What happens to your dose rate?",
+ a:["It drops to one quarter","It drops by half","It stays the same","It drops to one tenth"],
+ e:"Inverse square law: dose rate is proportional to 1/distance². Doubling distance gives ¼; tripling gives 1/9. A few steps back makes a big difference."},
+{l:2,c:"Biological",q:"An office worker opened an envelope and white powder spilled onto the desk. They have no symptoms. What should happen?",
+ a:["Leave the powder undisturbed, isolate the room, remove the worker's outer clothing, wash hands and face with soap and water, and notify police and hazmat","Sweep up the powder and test it with a field kit","Have the worker shake out their clothes outside","Spray the powder with full-strength bleach and send everyone home"],
+ e:"Most are hoaxes, but treat each as real. Don't spread the powder. Soap and water is the recommended skin decon (not bleach on skin). Police handle evidence; public health decides on preventive antibiotics."},
+{l:2,c:"Biological",q:"How does the smallpox rash differ from chickenpox?",
+ a:["Smallpox lesions are all at the same stage and are concentrated on the face and limbs (including palms and soles)","Smallpox lesions are at mixed stages and mainly on the trunk","Smallpox has no fever before the rash","There is no reliable difference"],
+ e:"Chickenpox comes in crops at different stages, mostly on the trunk. Smallpox lesions are synchronous and centrifugal. Smallpox needs airborne and contact precautions and an immediate public-health report."},
+{l:2,c:"WorkSafeBC Regulation",q:"A paramedic with a beard needs to wear a tight-fitting half-face respirator. What does WorkSafeBC require?",
+ a:["The worker must be clean-shaven where the respirator seals to the face; otherwise a loose-fitting respirator (e.g., PAPR hood) is needed","A beard is fine if it is short","Petroleum jelly can be used to improve the seal","Fit testing can be skipped"],
+ e:"OHS Regulation section 8.39 requires the face seal area to be free of anything that interferes — facial hair, stubble, glasses arms, creams. Loose-fitting PAPR hoods and helmets are the alternative."},
+
+/* ---------- ROUND 3 : GOLD ---------- */
+{l:3,c:"Gas Monitoring",q:"What is the difference between a bump test and a calibration?",
+ a:["A bump test briefly exposes sensors to known gas to confirm they respond and alarm; a calibration adjusts sensor readings to match a known gas concentration","They are the same thing","A bump test is done yearly by the manufacturer; calibration is done before each use","A bump test checks battery life only"],
+ e:"Bump test before each day's use (per manufacturer) to prove sensors and alarms work. If it fails, calibrate. Never rely on a monitor that hasn't been bump-tested."},
+{l:3,c:"Gas Monitoring",q:"What is the normal oxygen level in air, and at what level is an atmosphere usually considered oxygen-deficient?",
+ a:["20.9% normal; below 19.5% is deficient","25% normal; below 21% is deficient","20.9% normal; below 10% is deficient","16% normal; below 12% is deficient"],
+ e:"Normal air is 20.9% O₂. Below 19.5% is deficient; above about 23.5% is enriched (higher fire risk). Any drop from 20.9% means something has displaced the air — find out what."},
+{l:3,c:"Gas Monitoring",q:"You are monitoring for hydrogen sulfide (vapour density 1.19). Where should you take readings?",
+ a:["Low — near the floor, in pits, trenches and low spots, as well as the breathing zone","Only at ceiling height","Only at chest height","Readings location doesn't matter for gases"],
+ e:"Monitor at different heights: low for heavier gases (H₂S, chlorine, propane), high for lighter ones (methane, hydrogen), and always at breathing-zone height. Give sensors time to respond at each level."},
+{l:3,c:"Gas Monitoring",q:"Your 4-gas monitor (O₂, LEL, CO, H₂S) reads all normal at a chlorine leak. What can you conclude?",
+ a:["Nothing about chlorine — a standard 4-gas monitor does not have a chlorine sensor","The area is safe for N95 use","The leak has stopped","The chlorine level is below the IDLH"],
+ e:"A monitor only detects what its sensors are built for. Chlorine, HCN, ammonia, phosgene and many other toxics need specific sensors, a PID (for some) or colorimetric tubes. Normal readings do not equal a safe atmosphere."},
+{l:3,c:"Gas Monitoring",q:"Many hazmat teams use a combustible gas (LEL) reading as an action level to withdraw. What level is commonly used?",
+ a:["10% of the LEL","50% of the LEL","100% of the LEL","1% by volume"],
+ e:"10% LEL gives a wide safety margin. LEL readings are a percentage of the lower explosive limit, not percent gas in air. 100% LEL means the atmosphere can ignite."},
+{l:3,c:"WorkSafeBC Regulation",q:"Under WorkSafeBC OHS Regulation, what must a worker do every time they put on a tight-fitting respirator?",
+ a:["Perform a user seal check (positive and negative pressure)","Complete a new quantitative fit test","Replace the cartridges","Get a medical assessment"],
+ e:"Section 8.41 requires a user seal check each time the respirator is donned. The fit test (8.40) is done before issue and annually; it does not replace the daily seal check."},
+{l:3,c:"ERG 2024",q:"ERG Table 3 gives large-spill distances by container type and wind speed for six common TIH gases. Which list is correct?",
+ a:["Ammonia, chlorine, ethylene oxide, hydrogen chloride, hydrogen fluoride, sulfur dioxide","Chlorine, propane, methane, butane, hydrogen, oxygen","Hydrogen sulfide, carbon monoxide, phosgene, cyanide, arsine, phosphine","Ammonia, chlorine, gasoline, diesel, sulfuric acid, nitric acid"],
+ e:"Table 3 covers the six TIH gases most often shipped in bulk. Distances depend on container (rail car, tank truck, ton cylinders, small cylinders), day/night and wind speed."},
+{l:3,c:"ERG 2024",q:"ERG 2024 Table 1 for hydrogen sulfide (UN1053). What are the first-isolate distances for small and large spills?",
+ a:["Small spill 30 m; large spill 400 m","Small spill 60 m; large spill 1000 m","Small spill 10 m; large spill 50 m","Small spill 100 m; large spill 1600 m"],
+ e:"H₂S Table 1: small spill isolate 30 m (100 ft); large spill isolate 400 m (1250 ft), with protective action distances of several kilometres downwind at night for large spills."},
+{l:3,c:"ERG 2024",q:"An anhydrous ammonia tank truck (Guide 125) is involved in a fire. What isolation distance does the ERG give?",
+ a:["1600 m (1 mile) in all directions, and consider initial evacuation for 1600 m","100 m in all directions","50 m in all directions","300 m downwind only"],
+ e:"For ammonia and H₂S tanks involved in fire, ERG 2024 says isolate for 1600 m (1 mile) in all directions and consider initial evacuation for 1600 m. Chlorine (Guide 124) uses 800 m. BLEVE and container failure are the risks."},
+{l:3,c:"ERG 2024",q:"For a radioactive material incident (e.g., ERG Guide 163), what does the guide give as the immediate precautionary measure and the major-fire evacuation distance?",
+ a:["Isolate at least 25 m in all directions; consider 300 m evacuation for a major fire","Isolate 1600 m; evacuate 5 km","Isolate 5 m; no evacuation needed","Isolate 100 m; evacuate 800 m"],
+ e:"Guide 163: isolate at least 25 m (75 ft) in all directions; large spill, consider initial downwind evacuation of at least 100 m; major fire with a large quantity, consider 300 m (1000 ft) in all directions."},
+{l:3,c:"Case Study",q:"You are called to a home for a \"sick family\". As you enter, the personal CO monitor on your jump bag alarms. What do you do?",
+ a:["Leave immediately, bring patients out if it can be done quickly, call fire, and give high-flow O₂ outside","Silence the alarm and continue your assessment inside","Open one window and stay inside","Turn off the furnace and continue treatment inside"],
+ e:"Personal CO monitors are lifesaving for paramedics. Get everyone out to fresh air and let fire find and ventilate the source. Remember to check pets and others in the home — and that SpO₂ is unreliable."},
+{l:3,c:"Case Study",q:"A mechanic sprayed chlorinated brake cleaner and then started welding nearby. Six hours later he has a cough and increasing dyspnea. What is the likely cause?",
+ a:["Phosgene produced when chlorinated solvent vapours were heated by the welding arc","Simple carbon dioxide asphyxia","An allergic reaction to the steel","Cyanide from the welding rod"],
+ e:"Heat and UV from welding can break down chlorinated solvents into phosgene. Symptoms of pulmonary edema can be delayed for hours. Give O₂, keep the patient at rest, and transport for observation."},
+{l:3,c:"Case Study",q:"A glass-etching worker had a hand exposure to concentrated HF over about 5% of body surface area. Which complication is the most immediate threat to life?",
+ a:["Systemic hypocalcemia/hypomagnesemia and hyperkalemia leading to ventricular dysrhythmias","Infection of the burn","Hypothermia from irrigation","Allergic reaction to calcium gluconate"],
+ e:"Concentrated HF over even a small area can kill through fluoride binding calcium and magnesium. Put the patient on a cardiac monitor, watch for prolonged QT and VF, and follow your CPG for calcium. Early hospital notification matters."},
+{l:3,c:"Chemical Suicide",q:"Firefighters in SCBA have removed a patient from an H₂S suicide car. The patient has a pulse. What is the correct sequence?",
+ a:["Remove all clothing and bag it, decon in the open air, give high-flow O₂ and airway support, ventilate the ambulance, and pre-alert the hospital","Load the patient straight into the ambulance with the doors closed","Start mouth-to-mouth ventilation","Wait 30 minutes for the patient to off-gas before touching them"],
+ e:"Clothing and hair can trap gas and off-gas in your ambulance. Disrobe outside, use a BVM (never mouth-to-mouth), ventilate the vehicle and tell the ED so they don't bring a contaminated patient inside."},
+{l:3,c:"Chemical Suicide",q:"A patient swallowed aluminum or zinc phosphide pesticide pellets and is vomiting. What special hazard does this create for the crew?",
+ a:["Phosphine gas can be released from vomit and stomach contents — ventilate well and avoid exposure to emesis","There is no crew hazard because it was ingested","The patient's skin is radioactive","It produces chlorine gas when it contacts oxygen"],
+ e:"Metal phosphides react with stomach acid and moisture to release phosphine (garlic or fish odour). Crews and ED staff have become ill. Bag vomit, open the vehicle up and alert the hospital. There is no specific antidote."},
+{l:3,c:"Chemical Suicide",q:"Neighbours in an apartment building report a rotten-egg smell from a locked unit where a suicide is suspected. What is the priority?",
+ a:["Do not force entry; withdraw, request fire/hazmat with monitoring, and arrange evacuation or shelter for adjacent units","Kick the door in to check for a patient","Knock and wait inside the hallway","Open the hallway windows and go in"],
+ e:"Gas can migrate through ducts, plumbing and hallways. Protect other residents and responders, and keep your crew out of the hallway near the unit until monitoring shows it is safe."},
+{l:3,c:"Treatment",q:"What is the standard adult starting dose of hydroxocobalamin, and which side effect should you expect?",
+ a:["5 g IV over about 15 minutes; red discolouration of skin and urine","1 mg IM; pinpoint pupils","50 mg IV push; bradycardia","2 g orally; blue skin"],
+ e:"Adults get 5 g IV over about 15 minutes (follow your CPG and medical oversight; a second dose may be considered). The red skin and urine can interfere with some lab tests and pulse oximetry — tell the hospital."},
+{l:3,c:"Treatment",q:"A patient exposed to a nitrite/aniline compound has cyanosis that does not improve with 100% O₂, SpO₂ stuck around 85%, and chocolate-brown blood. What condition and antidote?",
+ a:["Methemoglobinemia; methylene blue","Cyanide toxicity; atropine","Carbon monoxide poisoning; naloxone","Simple asphyxia; sodium bicarbonate"],
+ e:"Methemoglobin cannot carry oxygen, and standard pulse oximetry often reads around 85%. Methylene blue is the antidote, given in hospital or per protocol. Give high-flow O₂ and support."},
+{l:3,c:"Treatment",q:"A soldier was splashed with a liquid smelling of garlic or horseradish. He has no symptoms yet. What do you need to know about sulfur mustard?",
+ a:["There is no antidote; decon immediately because blisters and eye/airway injury appear hours later","Give atropine right away","Wait for symptoms before decontaminating","It only affects people who ingest it"],
+ e:"Mustard binds to tissue within minutes even though symptoms are delayed (often 2–24 hours). Fast decon is the only way to limit injury. Lewisite, in contrast, causes immediate pain."},
+{l:3,c:"Toxidromes",q:"Several workers suddenly collapse in an enclosed area with no trauma (a \"knockdown\"). Which group of gases is most likely?",
+ a:["Chemical asphyxiants such as hydrogen sulfide, cyanide or carbon monoxide","Highly water-soluble irritants such as ammonia","Low-solubility irritants such as phosgene","Opioids"],
+ e:"Sudden loss of consciousness in several people points to asphyxiants that block oxygen use (H₂S, HCN, CO) or simple asphyxiants that displace oxygen (nitrogen, argon, CO₂). Never enter without SCBA and monitoring."},
+{l:3,c:"Decontamination",q:"A non-ambulatory patient in the warm zone has nerve-agent signs and copious secretions. What should happen before or during decon?",
+ a:["Life-saving interventions — airway positioning, suction, antidote auto-injectors and hemorrhage control — then decon","Complete full decon before any treatment","Transport immediately without decon","Wait until the patient is ambulatory"],
+ e:"Life-saving interventions (LSI) can be done by appropriately protected responders in the warm zone. Antidotes delayed for decon may cost the patient their life."},
+{l:3,c:"Decontamination",q:"A trauma patient from a radiological dispersal device (\"dirty bomb\") is bleeding heavily. What is the correct decon approach?",
+ a:["Control bleeding and stabilize first; remove clothing to remove most contamination; decon wounds before intact skin","Delay hemorrhage control until a radiation survey is done","Scrub the skin hard with bleach","Do not touch the patient"],
+ e:"The blast and injuries are more dangerous than the radiation. Removing clothing removes most external contamination. Contaminated wounds are cleaned first because they allow internal uptake. Standard PPE and gloves protect providers."},
+{l:3,c:"Radiological / Nuclear",q:"A dump truck ran over a portable nuclear moisture/density gauge at a road job. Its case is crushed. The operator is uninjured. What do you do?",
+ a:["Keep everyone back (at least 25 m as an immediate measure), don't touch the gauge, and get the operator's company radiation safety officer and hazmat involved","Pick the gauge up and place it in the operator's truck","Have the operator drive it to the hospital","Cover it with a blanket and leave"],
+ e:"These gauges usually hold sealed Cs-137 and Am-241/Be sources. A crushed gauge may leave the source exposed. Isolate, record who was near it and for how long, and leave handling to trained people (the licensee reports to the CNSC)."},
+{l:3,c:"Biological",q:"A patient has double vision, slurred speech, trouble swallowing and symmetric descending weakness. They are alert and afebrile. Which agent fits, and is it contagious?",
+ a:["Botulinum toxin — not transmitted person to person","Anthrax — highly contagious","Smallpox — airborne","Plague — airborne"],
+ e:"Botulism causes descending flaccid paralysis starting with the cranial nerves. Standard precautions are enough. Airway and ventilation support and antitoxin are the treatment. Several patients at once suggests a deliberate release or food source."},
+{l:3,c:"WorkSafeBC Regulation",q:"Under WorkSafeBC OHS Regulation Part 6, what must an employer have when workers may be exposed to biohazardous material such as blood or infectious disease?",
+ a:["An exposure control plan","Nothing beyond first aid kits","A confined space program","A fall protection plan"],
+ e:"Part 6 requires an exposure control plan for biological agents. It covers risk identification, controls, PPE, training, immunization, exposure procedures and record keeping, and must be reviewed regularly."},
+
+/* ---------- ROUND 4 : CBRN MASTER ---------- */
+{l:4,c:"Gas Monitoring",q:"Your O₂ sensor drops from 20.9% to 19.9% while the LEL and toxic sensors read zero. About how much of an unknown gas has displaced the air?",
+ a:["About 5% (roughly 48,000 ppm)","About 1% (10,000 ppm)","About 0.1% (1000 ppm)","Nothing — a 1% drop is normal drift"],
+ e:"Air is about 21% oxygen, so each 1% drop in O₂ means about 5% of something else (1 ÷ 20.9 ≈ 4.8%). That is tens of thousands of ppm of a gas you are not detecting — possibly toxic. Withdraw and identify it."},
+{l:4,c:"Gas Monitoring",q:"Your LEL sensor is calibrated to methane, and you are monitoring gasoline vapours. How will it read?",
+ a:["It will usually under-read — apply the manufacturer's correction factor","It will read exactly right","It will over-read by 10 times","It cannot detect gasoline at all"],
+ e:"Catalytic sensors respond less to heavier hydrocarbons than to methane. Use the manufacturer's correction factors, or calibrate to a gas like pentane if heavier hydrocarbons are the concern."},
+{l:4,c:"Gas Monitoring",q:"Entering a building, the LEL reading spikes to 100%, then drops to 0. What does this most likely mean?",
+ a:["The concentration may be above the UEL (too rich) or the sensor is over-ranged — treat it as extremely dangerous and withdraw","The gas has dispersed and the area is safe","The sensor needs a new battery","The reading was a false alarm"],
+ e:"Above the UEL there may not be enough oxygen for the catalytic sensor, so the reading can fall back to zero. Many monitors latch a ‘locked over-range’ alarm. Ventilating could bring the mix into the flammable range."},
+{l:4,c:"Gas Monitoring",q:"Why are catalytic bead LEL readings unreliable in an oxygen-deficient atmosphere?",
+ a:["The sensor needs oxygen to burn the gas on the bead; low O₂ produces falsely low readings","Low oxygen makes the sensor over-read","Catalytic sensors do not need oxygen","Oxygen deficiency only affects the CO sensor"],
+ e:"Catalytic sensors need roughly 10% O₂ or more to work properly. Always read O₂ alongside LEL. Infrared LEL sensors do not need oxygen but cannot detect some gases, such as hydrogen."},
+{l:4,c:"Gas Monitoring",q:"Which gas will a photoionization detector (PID) with a 10.6 eV lamp NOT detect?",
+ a:["Methane","Benzene","Toluene","Hydrogen sulfide"],
+ e:"A PID only detects chemicals with an ionization potential below its lamp energy. Methane (~12.6 eV) needs a higher-energy lamp. PIDs give a total VOC reading; they don't identify a chemical, and correction factors apply."},
+{l:4,c:"Gas Monitoring",q:"Which substances can poison a catalytic bead LEL sensor and make it read low?",
+ a:["Silicones, lead compounds and some sulfur or halogenated compounds","Clean air","Water vapour at normal humidity","Nitrogen"],
+ e:"Silicone sprays and lubricants, leaded compounds and high H₂S or halogenated vapours can damage the bead. This is one reason to bump test before use and after suspected exposure."},
+{l:4,c:"Gas Monitoring",q:"With a radiation survey meter, what reading is commonly treated as indicating contamination?",
+ a:["About two times background or more","Any reading above zero","Ten times the reading at the hospital","Only readings in the red zone of the dial"],
+ e:"Take a background reading away from the scene first. Readings of about 2× background (or as your protocol sets) indicate contamination. Contamination is measured in counts per minute; exposure or dose rate in µSv/h."},
+{l:4,c:"WorkSafeBC Regulation",q:"A worker has collapsed inside a tank (a confined space) at an industrial site. Under WorkSafeBC Part 9, what applies to a paramedic crew?",
+ a:["Do not enter unless you are trained, equipped and part of the site's confined space rescue plan, with atmospheric testing done","Enter quickly if the opening is large enough","Enter with an N95 if the worker is still talking","Enter if a co-worker holds a rope outside"],
+ e:"More than half of confined space deaths are would-be rescuers. Part 9 requires hazard assessment, testing, entry procedures and a rescue plan. Treat once the trained rescue team brings the patient out."},
+{l:4,c:"ERG 2024",q:"ERG 2024 Table 3: a chlorine rail tank car is leaking (large spill). What is the first-isolate distance in all directions?",
+ a:["About 1000 m (3000 ft)","100 m","60 m","25 m"],
+ e:"Chlorine rail car: isolate about 1000 m (3000 ft). Downwind protective action distances can exceed 11 km at night in low wind. Large TIH releases are mass-casualty events — plan shelter-in-place and evacuation early."},
+{l:4,c:"ERG 2024",q:"What is one significant change in ERG 2024 compared with ERG 2020?",
+ a:["Chemical and biological warfare agents were moved into a new section in the white pages, and a table was added to help choose evacuation vs shelter-in-place","The orange guides were removed","The ERG now covers fixed-facility spills","Table 1 was removed and replaced with a phone app only"],
+ e:"ERG 2024 consolidates CBRN information (with CWA isolation distances) in its own white-page section and adds an evacuation vs shelter-in-place decision table. Navigation is otherwise unchanged."},
+{l:4,c:"ERG 2024",q:"The ERG includes bomb threat stand-off distances. For a pipe bomb, what are the mandatory evacuation distance and preferred evacuation distance outdoors?",
+ a:["About 21 m (70 ft) mandatory; about 366 m (1200 ft) preferred","5 m mandatory; 50 m preferred","100 m mandatory; 1600 m preferred","No distances are listed for pipe bombs"],
+ e:"Secondary devices targeting responders are a known tactic. Stage away from obvious staging areas, look for suspicious items, and follow police direction."},
+{l:4,c:"Case Study",q:"There is a chlorine dioxide (ClO₂) release in a pulp mill bleach plant. Which properties should guide your response?",
+ a:["Yellow-green to orange irritant gas, heavier than air, a strong oxidizer, and unstable or explosive at high concentrations","Colourless, lighter than air and inert","A simple asphyxiant with no irritant effects","Non-toxic but flammable"],
+ e:"ClO₂ is a severe respiratory irritant (it can cause delayed pulmonary edema), sinks to low areas, and can decompose explosively at high concentrations. Mill emergency teams usually control it with water spray or foam suppression. Decon patients and watch for delayed respiratory symptoms."},
+{l:4,c:"Case Study",q:"A suspected clandestine drug lab. A sick occupant is outside. There are glassware, solvent cans and red-stained equipment inside. You have standard EMS PPE. What do you do?",
+ a:["Treat the patient outside and away from the building, do not enter or touch equipment, and request police and hazmat","Enter to turn off the hot plates","Collect containers to show the ED what was used","Ventilate the building by opening all doors"],
+ e:"Labs may contain phosphine, solvents, corrosives, toxic metals and booby traps. Patients may need decon. Your PPE is not enough for this atmosphere."},
+{l:4,c:"Case Study",q:"An apprentice at a wastewater lift station collapsed. A supervisor wearing a half-face respirator with acid gas cartridges went in after him and is now also down. Why did the respirator fail?",
+ a:["Air-purifying respirators supply no oxygen and are not rated for IDLH H₂S or oxygen-deficient atmospheres","The cartridges were installed upside down","Respirators always fail after 5 minutes","The respirator needed P100 filters"],
+ e:"Lift stations can have very high H₂S concentrations and low oxygen. That needs SCBA (or SAR with escape), continuous monitoring, entry permits and a rescue plan."},
+{l:4,c:"Treatment",q:"An organophosphate patient needs a rapid sequence intubation. Which paralytic should be avoided, and why?",
+ a:["Succinylcholine — cholinesterase inhibition can cause markedly prolonged paralysis","Rocuronium — it reverses atropine","Ketamine — it worsens miosis","Midazolam — it is contraindicated with oximes"],
+ e:"Succinylcholine is broken down by plasma cholinesterase, which OPs inhibit. A non-depolarizing agent is preferred. Use benzodiazepines for seizures. Give oximes early, before the enzyme–agent bond ‘ages’."},
+{l:4,c:"Treatment",q:"A patient ingested paraquat herbicide. Their SpO₂ is 96% on room air. Why is routine high-flow oxygen avoided?",
+ a:["Oxygen worsens paraquat-induced free-radical lung injury; give O₂ only to treat hypoxia","Oxygen reacts explosively with paraquat","Paraquat makes pulse oximetry read low","Oxygen neutralizes the antidote"],
+ e:"Paraquat produces reactive oxygen species that cause lung fibrosis, and extra O₂ speeds that up. Titrate O₂ to keep saturation acceptable. There is no antidote, and early hospital care is critical."},
+{l:4,c:"Treatment",q:"A lab worker had concentrated phenol spilled on the forearm. What is the preferred skin decontamination?",
+ a:["Wipe with polyethylene glycol (PEG 300/400) if available; otherwise use very high-volume water irrigation","A small amount of water only","Alcohol hand sanitizer","Leave it and apply a dry dressing"],
+ e:"Phenol is absorbed quickly and causes systemic toxicity (dysrhythmias, seizures). Small amounts of water can spread it and increase absorption. PEG is preferred; if it is not available, use a deluge of water."},
+{l:4,c:"Treatment",q:"Fire crews pull a patient from a house fire. GCS is 8, BP 70/40 and lactate (if measured) is very high. SpO₂ is 98% on O₂. Besides CO poisoning, what should you suspect and treat?",
+ a:["Cyanide toxicity from burning plastics and synthetics — consider hydroxocobalamin","Opioid toxicity — give naloxone","Organophosphate toxicity — give atropine","Simple dehydration — give fluids only"],
+ e:"Smoke from synthetic materials contains hydrogen cyanide. Altered LOC with hypotension or cardiovascular collapse after smoke inhalation is an indication for hydroxocobalamin per most guidelines."},
+{l:4,c:"Toxidromes",q:"During a morning commute, dozens of subway riders have pinpoint pupils, a runny nose, chest tightness and dim vision. Few are critically ill. What is the likely event, and what pattern does it follow?",
+ a:["Nerve agent vapour release (as in Tokyo 1995) — many people self-present to hospitals without EMS decon","Mass opioid overdose — EMS transports everyone","A cyanide attack — immediate deaths in all exposed","Carbon monoxide from train exhaust"],
+ e:"Miosis is the most common sign of nerve agent vapour exposure. In Tokyo most patients reached hospitals on their own, and many hospital staff were secondarily exposed. Hospitals need decon capability at the entrance."},
+{l:4,c:"Toxidromes",q:"Which finding best separates a cholinergic (nerve agent/OP) patient from an opioid overdose when both have pinpoint pupils?",
+ a:["Copious secretions, sweating, vomiting and muscle fasciculations in the cholinergic patient","Respiratory rate","Level of consciousness","Pupil size"],
+ e:"Opioid patients are ‘dry’ with depressed breathing. Cholinergic patients are ‘wet’ — bronchorrhea, salivation, sweating, GI symptoms — and may have fasciculations and seizures. Naloxone won't help a cholinergic patient."},
+{l:4,c:"Radiological / Nuclear",q:"After a radiation exposure, what early clinical sign best indicates the size of the dose?",
+ a:["Time to onset of vomiting — the earlier it starts, the higher the dose","Hair loss in the first hour","Skin redness at the scene","Pinpoint pupils"],
+ e:"In acute radiation syndrome, earlier onset and greater severity of nausea and vomiting mean a higher dose. Record the time of exposure and the time of first vomiting. Falling lymphocyte counts in hospital confirm severity."},
+{l:4,c:"Radiological / Nuclear",q:"What does potassium iodide (KI) protect against?",
+ a:["Only uptake of radioactive iodine by the thyroid gland","All types of radiation exposure","Cesium-137 contamination","External gamma radiation"],
+ e:"KI blocks thyroid uptake of radioiodine and works best just before or soon after exposure. It does nothing for other isotopes. Prussian blue is used for cesium/thallium; DTPA for plutonium, americium and curium."},
+{l:4,c:"Radiological / Nuclear",q:"Under the CNSC Radiation Protection Regulations, what is the maximum effective dose for a person taking action to prevent fatal or life-threatening radiation effects to others in an emergency?",
+ a:["500 mSv","1 mSv","20 mSv","5000 mSv"],
+ e:"Emergency workers are normally held to 50 mSv; 100 mSv for actions to reduce public dose consequences; 500 mSv for actions to prevent fatal, life-threatening or permanent health effects. All doses must still be kept as low as reasonably achievable. The public limit is 1 mSv per year."},
+{l:4,c:"Biological",q:"You are transporting a patient with suspected Ebola virus disease who is vomiting. Which practice matters most for crew safety?",
+ a:["Full contact/droplet PPE including face protection (N95 or PAPR for aerosol-generating procedures), and a trained observer for donning and doffing","A surgical mask only","Gloves only, since Ebola is airborne","No special PPE if the patient has no fever"],
+ e:"Ebola spreads by contact with blood and body fluids. Most healthcare worker infections happen during doffing. Use a buddy or observer, follow a step-by-step doffing checklist, and minimize aerosol-generating procedures."},
+{l:4,c:"Biological",q:"Which statement about pneumonic plague is correct?",
+ a:["It spreads person to person by respiratory droplets; use droplet precautions and give exposed contacts preventive antibiotics per public health","It is not contagious","It spreads only through flea bites","It is caused by a toxin, so antibiotics don't work"],
+ e:"Pneumonic plague (Yersinia pestis) is rapidly fatal without early antibiotics. Wear a mask and eye protection; many services use an N95 when plague is suspected. Report to public health right away — several cases suggests a deliberate release."}
+];
+
+/* ================= STATE ================= */
+let state = null;
+const $ = id => document.getElementById(id);
+const screens = ["scrStart","scrIntro","scrQ","scrRound","scrEnd"];
+function show(id){ screens.forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ================= LEADERBOARD ================= */
+function loadLB(){ try{ return JSON.parse(localStorage.getItem(LB_KEY)) || []; }catch(e){ return []; } }
+function saveLB(lb){ try{ localStorage.setItem(LB_KEY, JSON.stringify(lb)); }catch(e){} }
+function sortLB(lb){ return lb.sort((a,b)=> b.score - a.score || a.secs - b.secs || a.date.localeCompare(b.date)); }
+function fmtDate(iso){ const d=new Date(iso); return d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); }
+function fmtTime(s){ const m=Math.floor(s/60), r=s%60; return m+":"+String(r).padStart(2,"0"); }
+function rankBadge(rank){
+  const cls = rank==="CBRN Master" ? "Master" : rank;
+  const span=document.createElement("span"); span.className="badge b-"+cls; span.textContent=rank.toUpperCase(); return span;
+}
+function renderLB(){
+  const lb = sortLB(loadLB()).slice(0,10);
+  const wrap=$("lbWrap"); wrap.innerHTML="";
+  if(!lb.length){ const p=document.createElement("div"); p.className="empty"; p.textContent="No scores yet — be the first on the board."; wrap.appendChild(p); return; }
+  const t=document.createElement("table");
+  t.innerHTML="<thead><tr><th>#</th><th>Name</th><th>Rank</th><th style='text-align:right'>Score</th><th>Date</th></tr></thead>";
+  const tb=document.createElement("tbody");
+  lb.forEach((r,i)=>{
+    const tr=document.createElement("tr");
+    const c=(txt,cls)=>{ const td=document.createElement("td"); if(cls) td.className=cls; td.textContent=txt; tr.appendChild(td); return td; };
+    c(i+1); c(r.name); const rt=document.createElement("td"); rt.appendChild(rankBadge(r.rank)); tr.appendChild(rt);
+    c(r.score+"/100","num"); c(fmtDate(r.date));
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); wrap.appendChild(t);
+}
+
+/* ================= GAME FLOW ================= */
+function rankFor(roundsPassed){ return ["Recruit","Bronze","Silver","Gold","CBRN Master"][roundsPassed]; }
+
+function startGame(){
+  const name=$("playerName").value.trim(); if(!name) return;
+  state={ name, round:0, idx:0, total:0, roundCorrect:0, roundsPassed:0, missed:[], start:Date.now(), answered:false, list:[] };
+  introRound();
+}
+function introRound(){
+  const R=ROUNDS[state.round];
+  $("introKicker").textContent=`Round ${R.lvl} of 4 · ${state.name}`;
+  $("introTitle").textContent=R.name;
+  $("introTitle").style.color=getComputedStyle(document.documentElement).getPropertyValue("--"+(R.cls==="Master"?"master":R.cls.toLowerCase()));
+  $("introDesc").textContent=R.desc+` Score ${PASS_MARK}/25 to pass.`;
+  state.list=shuffle(Q.filter(q=>q.l===R.lvl));
+  state.idx=0; state.roundCorrect=0;
+  show("scrIntro"); $("btnBeginRound").focus();
+}
+function renderQ(){
+  const R=ROUNDS[state.round], item=state.list[state.idx];
+  state.answered=false;
+  const overall=state.round*25+state.idx+1;
+  $("qRound").textContent=`${R.name} · Question ${state.idx+1}/25 · (${overall} of 100)`;
+  $("qScore").textContent=`Score ${state.total} · This round ${state.roundCorrect}`;
+  $("progBar").style.width=((overall-1)/100*100)+"%";
+  $("qCat").textContent=item.c;
+  $("qText").textContent=item.q;
+  const opts=$("qOpts"); opts.innerHTML="";
+  const order=shuffle(item.a.map((t,i)=>({t,ok:i===0})));
+  order.forEach((o,i)=>{
+    const b=document.createElement("button"); b.className="opt"; b.dataset.ok=o.ok?"1":"0";
+    const k=document.createElement("span"); k.className="k"; k.textContent=String.fromCharCode(65+i);
+    const s=document.createElement("span"); s.textContent=o.t;
+    b.append(k,s); b.addEventListener("click",()=>answer(b)); opts.appendChild(b);
+  });
+  const fb=$("qFb"); fb.style.display="none"; fb.className="fb";
+  $("btnNext").classList.add("hidden");
+  show("scrQ");
+}
+function answer(btn){
+  if(state.answered) return; state.answered=true;
+  const item=state.list[state.idx], ok=btn.dataset.ok==="1";
+  [...$("qOpts").children].forEach(b=>{ b.disabled=true; if(b.dataset.ok==="1") b.classList.add("correct"); });
+  if(ok){ state.total++; state.roundCorrect++; } else { btn.classList.add("wrong"); state.missed.push(item); }
+  const fb=$("qFb"); fb.innerHTML=""; fb.className="fb"+(ok?"":" bad");
+  const h=document.createElement("b"); h.textContent= ok? "✔ Correct" : "✖ Not quite — correct answer: "+item.a[0];
+  const p=document.createElement("div"); p.textContent=item.e;
+  fb.append(h,p); fb.style.display="block";
+  $("qScore").textContent=`Score ${state.total} · This round ${state.roundCorrect}`;
+  const nb=$("btnNext"); nb.textContent = state.idx===24 ? "Round results ▸" : "Next ▸"; nb.classList.remove("hidden"); nb.focus();
+}
+function next(){
+  if(!state.answered) return;
+  if(state.idx<24){ state.idx++; renderQ(); } else roundResult();
+}
+function medalEl(rank){
+  const colors={Recruit:"#5b6b7f",Bronze:"var(--bronze)",Silver:"var(--silver)",Gold:"var(--gold)","CBRN Master":"var(--master)"};
+  const d=document.createElement("div"); d.className="medal"; d.style.background=colors[rank];
+  d.textContent = rank==="CBRN Master" ? "CBRN MASTER" : rank.toUpperCase();
+  if(rank==="Recruit") d.style.color="#fff";
+  return d;
+}
+/* ===== Victory fanfare (Web Audio, no files) ===== */
+const SND_KEY = LB_KEY + ".sound";
+function soundOn(){ try{ return localStorage.getItem(SND_KEY) !== "off"; }catch(e){ return true; } }
+function setSound(on){ try{ localStorage.setItem(SND_KEY, on ? "on" : "off"); }catch(e){} }
+let _actx = null;
+function actx(){
+  if(!_actx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{ _actx = new AC(); }catch(e){ return null; }
+  }
+  try{ if(_actx.state === "suspended"){ _actx.resume(); } }catch(e){}
+  return _actx;
+}
+function tone(ctx, freq, start, dur, type, peak){
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "triangle";
+  o.frequency.setValueAtTime(freq, start);
+  const p = peak === undefined ? 0.16 : peak;
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(p, start + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(start); o.stop(start + dur + 0.05);
+}
+function playFanfare(kind){
+  if(!soundOn()) return;
+  let ctx=null; try{ ctx = actx(); }catch(e){ return; }
+  if(!ctx) return;
+  const t = ctx.currentTime + 0.05;
+  const N = {G4:392.00,C5:523.25,E5:659.25,G5:783.99,A5:880.00,B5:987.77,C6:1046.50,E6:1318.51,G6:1567.98};
+  if(kind === "master"){
+    const seq = [[N.C5,0,.14],[N.E5,.13,.14],[N.G5,.26,.14],[N.C6,.39,.18],
+                 [N.B5,.60,.12],[N.C6,.72,.14],[N.E6,.86,.5],[N.G6,.86,.5]];
+    seq.forEach(function(n){ tone(ctx, n[0], t+n[1], n[2], "triangle", .15); });
+    [[N.G4,0,.5],[N.C5,.5,.5],[N.G4,1.0,.6]].forEach(function(n){
+      tone(ctx, n[0]/2, t+n[1], n[2], "sine", .13); });
+    tone(ctx, N.C6, t+1.45, .9, "triangle", .12);
+    tone(ctx, N.G5, t+1.45, .9, "sine", .09);
+  } else {
+    const seq = [[N.G4,0,.12],[N.C5,.11,.12],[N.E5,.22,.12],[N.G5,.33,.34]];
+    seq.forEach(function(n){ tone(ctx, n[0], t+n[1], n[2], "triangle", .15); });
+    tone(ctx, N.C5/2, t, .5, "sine", .12);
+    tone(ctx, N.C6, t+.33, .34, "sine", .07);
+  }
+}
+function playThud(){
+  if(!soundOn()) return;
+  let ctx=null; try{ ctx = actx(); }catch(e){ return; }
+  if(!ctx) return;
+  const t = ctx.currentTime + 0.05;
+  tone(ctx, 196, t, .28, "sine", .11);
+  tone(ctx, 146.83, t+.16, .40, "sine", .10);
+}
+function updateSoundBtn(){
+  const b = document.getElementById("btnSound");
+  if(b) b.textContent = soundOn() ? "Sound: on" : "Sound: off";
+}
+
+/* ===== Victory strut animation ===== */
+function bowerSVG(x, side, delay, scale, coverall){
+  return '<g transform="translate('+x+',0) scale('+scale+')">'
+    + '<ellipse cx="0" cy="150" rx="22" ry="4" fill="#000" opacity=".28"/>'
+    + '<rect x="-11" y="112" width="9" height="38" rx="4" fill="#243span"/>'.replace("#243span","#2c3e55")
+    + '<rect x="2" y="112" width="9" height="38" rx="4" fill="#2c3e55"/>'
+    + '<g class="bower bow'+side+'" style="animation-delay:'+delay+'s">'
+    + '<rect x="-14" y="76" width="28" height="40" rx="11" fill="'+coverall+'"/>'
+    + '<rect x="-14" y="92" width="28" height="5" fill="#00000030"/>'
+    + '<circle cx="0" cy="64" r="12" fill="#e8c9a0"/>'
+    + '<path d="M-12 60 a12 12 0 0 1 24 0 z" fill="#3d4f66"/>'
+    + '<rect x="-20" y="80" width="7" height="26" rx="3" fill="'+coverall+'"/>'
+    + '<rect x="13" y="80" width="7" height="26" rx="3" fill="'+coverall+'"/>'
+    + '</g></g>';
+}
+function renderStrut(rank){
+  const host = document.getElementById("rrAnim");
+  if(!host) return;
+  const colors = {Bronze:"#cd7f32", Silver:"#c0c7d1", Gold:"#f2c14e", "CBRN Master":"#b388ff"};
+  const suit = colors[rank] || "#19c37d";
+  const confCols = [suit, "#ffffff", "#7fd1ff", "#ffd166"];
+  let conf = "";
+  for(let i=0;i<14;i++){
+    const x = 40 + i*46 + (i%3)*9;
+    const d = ((i*0.37) % 3.2).toFixed(2);
+    const c = confCols[i % confCols.length];
+    conf += '<rect class="conf" x="'+x+'" y="-6" width="6" height="9" rx="1.5" fill="'+c
+         +'" style="animation-delay:'+d+'s"/>';
+  }
+  const sparks = [[150,42],[560,36],[300,26],[430,44]].map(function(p,i){
+    return '<g class="spark" style="animation-delay:'+(i*0.4)+'s" transform="translate('+p[0]+','+p[1]+')">'
+      + '<path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" fill="'+suit+'"/></g>';
+  }).join("");
+
+  host.innerHTML =
+   '<div class="strutTitle">Take a bow</div>'
+   + '<svg viewBox="0 0 720 170" role="img" aria-label="A hazardous materials technician struts past bowing colleagues">'
+   + '<defs><linearGradient id="visorG" x1="0" y1="0" x2="0" y2="1">'
+   + '<stop offset="0%" stop-color="#8fd8ff"/><stop offset="100%" stop-color="#15415e"/></linearGradient></defs>'
+   + conf
+   + '<line x1="20" y1="152" x2="700" y2="152" stroke="#2a3f58" stroke-width="2"/>'
+   + sparks
+   + bowerSVG(95,  "R", 0.0,  0.80, "#4a90d9")
+   + bowerSVG(205, "R", 0.25, 0.72, "#d96a4a")
+   + bowerSVG(515, "L", 0.45, 0.72, "#6ab04c")
+   + bowerSVG(625, "L", 0.20, 0.80, "#9b59b6")
+   + '<g class="tech" transform="translate(360,0)"><g class="techBob">'
+   +   '<ellipse cx="0" cy="151" rx="30" ry="5" fill="#000" opacity=".3"/>'
+   +   '<rect x="-30" y="56" width="17" height="40" rx="8" fill="#37474f"/>'
+   +   '<rect x="-28" y="62" width="13" height="5" rx="2" fill="#78909c"/>'
+   +   '<path d="M-14 64 q-10 2 -8 12" stroke="#37474f" stroke-width="4" fill="none" stroke-linecap="round"/>'
+   +   '<g class="limb legL"><rect x="-14" y="104" width="12" height="36" rx="5" fill="'+suit+'"/>'
+   +     '<rect x="-17" y="136" width="18" height="12" rx="4" fill="#1f2d3d"/></g>'
+   +   '<g class="limb legR"><rect x="2" y="104" width="12" height="36" rx="5" fill="'+suit+'"/>'
+   +     '<rect x="-1" y="136" width="18" height="12" rx="4" fill="#1f2d3d"/></g>'
+   +   '<rect x="-20" y="60" width="40" height="50" rx="14" fill="'+suit+'"/>'
+   +   '<rect x="-20" y="92" width="40" height="6" fill="#ffffff" opacity=".65"/>'
+   +   '<rect x="-20" y="72" width="40" height="5" fill="#ffffff" opacity=".4"/>'
+   +   '<g class="limb armL"><rect x="-27" y="66" width="10" height="32" rx="5" fill="'+suit+'"/>'
+   +     '<circle cx="-22" cy="100" r="7" fill="#1f2d3d"/></g>'
+   +   '<g class="limb armR"><rect x="17" y="66" width="10" height="32" rx="5" fill="'+suit+'"/>'
+   +     '<circle cx="22" cy="100" r="7" fill="#1f2d3d"/></g>'
+   +   '<rect x="-19" y="26" width="38" height="38" rx="15" fill="'+suit+'"/>'
+   +   '<rect x="-13" y="34" width="26" height="18" rx="7" fill="url(#visorG)"/>'
+   +   '<rect x="-10" y="37" width="9" height="5" rx="2" fill="#ffffff" opacity=".55"/>'
+   +   '<rect x="-19" y="58" width="38" height="6" rx="3" fill="#00000035"/>'
+   + '</g></g></svg>';
+}
+function roundResult(){
+  const R=ROUNDS[state.round], passed=state.roundCorrect>=PASS_MARK;
+  $("rrKicker").textContent=`Round ${R.lvl} — ${R.name}`;
+  $("rrScore").textContent=`${state.roundCorrect} / 25`;
+  try{ renderStrut(passed ? rankFor(state.round+1) : null); }catch(e){}
+  try{ if(passed){ playFanfare(state.round===3 ? "master" : "round"); } else { playThud(); } }catch(e){}
+  if(!passed) document.getElementById("rrAnim").innerHTML="";
+  const m=$("rrMedal"); m.innerHTML="";
+  if(passed){
+    state.roundsPassed=state.round+1;
+    m.appendChild(medalEl(rankFor(state.roundsPassed)));
+    if(state.round<3){
+      $("rrMsg").textContent=`Passed! You have earned ${rankFor(state.roundsPassed)}. Continue to Round ${R.lvl+1} — ${ROUNDS[state.round+1].name}?`;
+      $("btnContinue").classList.remove("hidden"); $("btnContinue").textContent="Continue to "+ROUNDS[state.round+1].name+" ▸";
+      $("btnFinish").classList.remove("hidden");
+    } else {
+      $("rrMsg").textContent= state.total===100 ? "Perfect 100/100. You are a CBRN Master!" : "All 100 questions completed. You are a CBRN Master!";
+      $("btnContinue").classList.add("hidden"); $("btnFinish").textContent="See final results ▸"; $("btnFinish").classList.remove("hidden");
+    }
+  } else {
+    m.appendChild(medalEl(rankFor(state.roundsPassed)));
+    $("rrMsg").textContent=`You needed ${PASS_MARK}/25 to pass this round. Your rank stands at ${rankFor(state.roundsPassed)}. Review your missed questions and try again.`;
+    $("btnContinue").classList.add("hidden"); $("btnFinish").textContent="See final results ▸"; $("btnFinish").classList.remove("hidden");
+  }
+  $("progBar").style.width=((state.round+1)*25)+"%";
+  show("scrRound");
+  (passed && state.round<3 ? $("btnContinue") : $("btnFinish")).focus();
+}
+function continueGame(){ state.round++; introRound(); }
+
+function finishGame(){
+  if(!state) return;
+  const secs=Math.round((Date.now()-state.start)/1000);
+  const rank=rankFor(state.roundsPassed);
+  const entry={name:state.name, score:state.total, rank, date:new Date().toISOString(), secs};
+  const lb=sortLB(loadLB().concat([entry])); saveLB(lb.slice(0,50));
+  const place=lb.indexOf(entry)+1;
+
+  $("endName").textContent=state.name;
+  const em=$("endMedal"); em.innerHTML=""; em.appendChild(medalEl(rank));
+  $("endScore").textContent=`${state.total} / 100`;
+  $("endMeta").textContent=`Rounds passed: ${state.roundsPassed} of 4 · Time ${fmtTime(secs)} · ${fmtDate(entry.date)}`;
+  $("endPlace").textContent= place<=10 ? `You placed #${place} on the Top 10 board!` : `Leaderboard position #${place}. Top 10 needs a higher score — keep training.`;
+
+  const rl=$("reviewList"); rl.innerHTML="";
+  if(!state.missed.length){ const p=document.createElement("div"); p.className="empty"; p.textContent="Nothing missed — outstanding."; rl.appendChild(p); }
+  state.missed.forEach(it=>{
+    const d=document.createElement("div"); d.className="rv";
+    const q=document.createElement("div"); q.className="rq"; q.textContent=`[${it.c}] ${it.q}`;
+    const a=document.createElement("div"); a.className="ra"; a.textContent="✔ "+it.a[0];
+    const e=document.createElement("div"); e.className="re"; e.textContent=it.e;
+    d.append(q,a,e); rl.appendChild(d);
+  });
+  state=null;
+  show("scrEnd"); $("btnAgain").focus();
+}
+
+/* ================= EVENTS ================= */
+$("passTxt").textContent=PASS_MARK+"/25";
+$("playerName").addEventListener("input",e=>{ $("btnStart").disabled=!e.target.value.trim(); });
+$("playerName").addEventListener("keydown",e=>{ if(e.key==="Enter" && e.target.value.trim()) startGame(); });
+$("btnStart").addEventListener("click",startGame);
+$("btnBeginRound").addEventListener("click",renderQ);
+$("btnNext").addEventListener("click",next);
+$("btnContinue").addEventListener("click",continueGame);
+$("btnFinish").addEventListener("click",finishGame);
+$("btnAgain").addEventListener("click",()=>{ renderLB(); $("playerName").value=""; $("btnStart").disabled=true; show("scrStart"); $("playerName").focus(); });
+$("btnQuit").addEventListener("click",()=>{
+  const b=$("btnQuit");
+  if(b.dataset.armed){ finishGame(); delete b.dataset.armed; b.textContent="End game"; return; }
+  b.dataset.armed="1"; b.textContent="Click again to end & record";
+  setTimeout(()=>{ delete b.dataset.armed; b.textContent="End game"; },3000);
+});
+$("btnReset").addEventListener("click",()=>{
+  const b=$("btnReset");
+  if(b.dataset.armed){ saveLB([]); renderLB(); delete b.dataset.armed; b.textContent="Reset leaderboard"; return; }
+  b.dataset.armed="1"; b.textContent="Click again to erase all scores";
+  setTimeout(()=>{ delete b.dataset.armed; b.textContent="Reset leaderboard"; },3000);
+});
+document.addEventListener("keydown",e=>{
+  if($("scrQ").classList.contains("hidden")) return;
+  if(!state || state.answered){ if(e.key==="Enter"){ e.preventDefault(); next(); } return; }
+  const map={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+  const i=map[e.key.toLowerCase()];
+  if(i!==undefined){ const b=$("qOpts").children[i]; if(b) answer(b); }
+});
+
+$("btnSound").addEventListener("click",()=>{ setSound(!soundOn()); updateSoundBtn(); try{ if(soundOn()) playFanfare("round"); }catch(e){} });
+updateSoundBtn();
+renderLB(); $("playerName").focus();
+</script>
+</body>
+</html>

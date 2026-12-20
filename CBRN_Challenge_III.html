@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CBRN Challenge III — Technician &amp; AHLS</title>
+<style>
+  :root{
+    --bg:#0d1520; --panel:#152232; --panel2:#1c2d42; --line:#2a3f58;
+    --text:#e8eef5; --muted:#93a6bd; --hz:#19c37d; --red:#d7263d; --green:#2fbf71;
+    --bronze:#cd7f32; --silver:#c0c7d1; --gold:#f2c14e; --master:#b388ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{background:radial-gradient(circle at 20% 0%,#1a2b42 0%,var(--bg) 60%);color:var(--text);
+       font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.45}
+  .wrap{max-width:1000px;margin:0 auto;padding:28px 24px 40px}
+  header{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+  .trefoil{width:54px;height:54px;flex:none}
+  h1{margin:0;font-size:30px;letter-spacing:.5px}
+  h1 span{color:var(--hz)}
+  .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .hazstripe{height:8px;border-radius:4px;margin:0 0 22px;
+     background:repeating-linear-gradient(135deg,var(--hz) 0 16px,#111 16px 32px)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px;
+        box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+  h2{margin:0 0 12px;font-size:20px}
+  h3{margin:0 0 10px;font-size:17px;color:var(--hz);text-transform:uppercase;letter-spacing:1px}
+  label{display:block;font-size:14px;color:var(--muted);margin-bottom:6px}
+  input[type=text]{width:100%;padding:12px 14px;font-size:18px;border-radius:10px;border:1px solid var(--line);
+        background:#0f1a27;color:var(--text);outline:none}
+  input[type=text]:focus{border-color:var(--hz)}
+  button{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:12px 20px;font-weight:600}
+  .btn{background:var(--hz);color:#06281a}
+  .btn:hover{filter:brightness(1.08)}
+  .btn:disabled{opacity:.4;cursor:not-allowed}
+  .btn2{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .btn2:hover{color:var(--text);border-color:var(--muted)}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .mt{margin-top:14px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .empty{color:var(--muted);font-style:italic;padding:14px 0}
+  .badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#111}
+  .b-Recruit{background:#5b6b7f;color:#fff}.b-Bronze{background:var(--bronze)}.b-Silver{background:var(--silver)}
+  .b-Gold{background:var(--gold)}.b-Master{background:var(--master)}
+  ul.levels{list-style:none;padding:0;margin:0}
+  ul.levels li{display:flex;gap:10px;align-items:center;padding:6px 0;color:var(--muted);font-size:15px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;color:var(--muted);font-size:14px}
+  .prog{height:8px;background:#0f1a27;border-radius:4px;overflow:hidden;margin-bottom:18px}
+  .prog > div{height:100%;background:var(--hz);width:0;transition:width .3s}
+  .chip{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 12px;
+        font-size:13px;color:var(--hz);margin-bottom:12px}
+  .q{font-size:21px;font-weight:600;margin:0 0 18px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--panel2);color:var(--text);
+       border:2px solid var(--line);padding:13px 16px;font-weight:500}
+  .opt:hover:not(:disabled){border-color:var(--hz)}
+  .opt .k{flex:none;width:28px;height:28px;border-radius:7px;background:#0f1a27;display:grid;place-items:center;
+          font-weight:700;color:var(--hz);font-size:14px}
+  .opt.correct{border-color:var(--green);background:#173a2b}
+  .opt.wrong{border-color:var(--red);background:#3a1a22}
+  .opt:disabled{cursor:default}
+  .fb{margin-top:16px;padding:14px 16px;border-radius:10px;border-left:5px solid var(--green);background:#13291f;display:none}
+  .fb.bad{border-left-color:var(--red);background:#2b141a}
+  .fb b{display:block;margin-bottom:4px}
+  .big{font-size:54px;font-weight:800;margin:6px 0}
+  .center{text-align:center}
+  .medal{width:120px;height:120px;margin:6px auto 4px;border-radius:50%;display:grid;place-items:center;font-weight:900;
+         font-size:15px;color:#111;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
+  .review{max-height:420px;overflow:auto;padding-right:6px}
+  .rv{border-bottom:1px solid var(--line);padding:10px 0}
+  .rv .rq{font-weight:600}
+  .rv .ra{color:var(--green);margin:4px 0}
+  .rv .re{color:var(--muted);font-size:15px}
+  .muted{color:var(--muted)}
+  .small{font-size:13px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+  .hidden{display:none!important}
+  kbd{background:#0f1a27;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
+
+  /* ===== Victory strut animation ===== */
+  #rrAnim{margin:4px auto 2px;max-width:640px}
+  #rrAnim svg{width:100%;height:auto;display:block}
+  .strutTitle{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .tech{animation:strutWalk 7s cubic-bezier(.45,0,.55,1) infinite}
+  .techBob{animation:bob .62s ease-in-out infinite}
+  .limb{transform-box:fill-box;transform-origin:50% 0%}
+  .armL{animation:swingA .62s ease-in-out infinite alternate}
+  .armR{animation:swingB .62s ease-in-out infinite alternate}
+  .legL{animation:swingB .62s ease-in-out infinite alternate}
+  .legR{animation:swingA .62s ease-in-out infinite alternate}
+  .bower{transform-box:fill-box;transform-origin:50% 100%}
+  .bowR{animation:bowRight 3.5s ease-in-out infinite}
+  .bowL{animation:bowLeft 3.5s ease-in-out infinite}
+  .spark{animation:sparkle 1.6s ease-in-out infinite}
+  .conf{transform-box:fill-box;transform-origin:50% 50%;animation:confFall 3.2s linear infinite}
+  @keyframes strutWalk{
+    0%{transform:translateX(-105px) scaleX(1)}
+    46%{transform:translateX(105px) scaleX(1)}
+    50%{transform:translateX(105px) scaleX(-1)}
+    96%{transform:translateX(-105px) scaleX(-1)}
+    100%{transform:translateX(-105px) scaleX(1)}
+  }
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-5px) rotate(1.5deg)}}
+  @keyframes swingA{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+  @keyframes swingB{from{transform:rotate(26deg)}to{transform:rotate(-26deg)}}
+  @keyframes bowRight{0%,18%,72%,100%{transform:rotate(0deg)}34%,56%{transform:rotate(34deg)}}
+  @keyframes bowLeft{0%,18%,72%,100%{transform:rotate(0deg)}34%,56%{transform:rotate(-34deg)}}
+  @keyframes sparkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.15)}}
+  @keyframes confFall{0%{transform:translateY(-30px) rotate(0deg);opacity:0}
+    12%{opacity:1}85%{opacity:1}100%{transform:translateY(135px) rotate(540deg);opacity:0}}
+  @media (prefers-reduced-motion: reduce){
+    .tech,.techBob,.armL,.armR,.legL,.legR,.bowR,.bowL,.spark,.conf{animation:none}
+    .bower{transform:rotate(0)}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg class="trefoil" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#19c37d"/>
+      <g fill="#06281a">
+        <circle cx="50" cy="50" r="7"/>
+        <path d="M50 50 L36 26 A28 28 0 0 1 64 26 Z"/>
+        <path d="M50 50 L78 50 A28 28 0 0 1 64 74.2 Z"/>
+        <path d="M50 50 L36 74.2 A28 28 0 0 1 22 50 Z"/>
+      </g>
+      <circle cx="50" cy="50" r="11" fill="none" stroke="#19c37d" stroke-width="4"/>
+    </svg>
+    <div>
+      <h1>CBRN <span>Challenge III</span></h1>
+      <div class="sub">Technician Level &amp; AHLS &middot; 100 questions &middot; 4 rounds</div>
+    </div>
+  </header>
+  <div class="hazstripe"></div>
+
+  <section id="scrStart">
+    <div class="grid2">
+      <div class="card">
+        <h3>New Game</h3>
+        <label for="playerName">Enter your name</label>
+        <input id="playerName" type="text" maxlength="28" placeholder="e.g. J. Smith, PS 287" autocomplete="off">
+        <div class="row mt"><button id="btnStart" class="btn" disabled>Start Round 1 &#9656;</button></div>
+        <div class="mt">
+          <h3 style="margin-top:18px">How it works</h3>
+          <ul class="levels">
+            <li><span class="badge b-Bronze">BRONZE</span> Round 1 &mdash; AHLS toxic syndromes</li>
+            <li><span class="badge b-Silver">SILVER</span> Round 2 &mdash; Analyzing the incident</li>
+            <li><span class="badge b-Gold">GOLD</span> Round 3 &mdash; Planning &amp; implementing</li>
+            <li><span class="badge b-Master">CBRN MASTER</span> Round 4 &mdash; all 100 questions</li>
+          </ul>
+          <p class="muted small">Built to NFPA 470 (2022) Hazardous Materials Technician competencies and the AHLS
+            toxic syndrome framework. Separate leaderboard from Volumes I and II.
+            Score <b id="passTxt"></b> to unlock the next round. Keys <kbd>1</kbd>&ndash;<kbd>4</kbd>, then <kbd>Enter</kbd>.</p>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Top 10 Scores &mdash; Volume III</h3>
+        <div id="lbWrap"></div>
+        <div class="row mt" style="justify-content:flex-end">
+          <button id="btnSound" class="btn2 small">Sound: on</button>
+          <button id="btnReset" class="btn2 small">Reset leaderboard</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="scrIntro" class="hidden">
+    <div class="card center">
+      <div class="muted" id="introKicker"></div>
+      <div class="big" id="introTitle"></div>
+      <p id="introDesc" class="muted"></p>
+      <button id="btnBeginRound" class="btn mt">Begin &#9656;</button>
+    </div>
+  </section>
+
+  <section id="scrQ" class="hidden">
+    <div class="topbar">
+      <div id="qRound"></div>
+      <div id="qScore"></div>
+      <button id="btnQuit" class="btn2 small">End game</button>
+    </div>
+    <div class="prog"><div id="progBar"></div></div>
+    <div class="card">
+      <span class="chip" id="qCat"></span>
+      <p class="q" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="fb" id="qFb"></div>
+      <div class="row mt" style="justify-content:flex-end"><button id="btnNext" class="btn hidden">Next &#9656;</button></div>
+    </div>
+  </section>
+
+  <section id="scrRound" class="hidden">
+    <div class="card center">
+      <div class="muted" id="rrKicker"></div>
+      <div class="big" id="rrScore"></div>
+      <div id="rrAnim"></div>
+      <div id="rrMedal"></div>
+      <p id="rrMsg"></p>
+      <div class="row mt" style="justify-content:center">
+        <button id="btnContinue" class="btn">Continue &#9656;</button>
+        <button id="btnFinish" class="btn2">Finish &amp; record score</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="scrEnd" class="hidden">
+    <div class="grid2">
+      <div class="card center">
+        <div class="muted">Final result for</div>
+        <h2 id="endName" style="margin:4px 0 0"></h2>
+        <div id="endMedal"></div>
+        <div class="big" id="endScore"></div>
+        <div class="muted" id="endMeta"></div>
+        <p id="endPlace"></p>
+        <div class="row mt" style="justify-content:center">
+          <button id="btnAgain" class="btn">Back to start</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Review &mdash; questions missed</h3>
+        <div class="review" id="reviewList"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Training aid only. Field care follows BCEHS clinical practice guidelines, medical oversight and your employer's procedures.
+    AHLS is a registered course of the University of Arizona; this game is an independent study aid, not AHLS course material.<br>
+    MacMillan 1st Response Training Inc. &middot; Haz&bull;Mat &middot; Rescue &middot; Fire
+  </footer>
+</div>
+
+<script>
+const PASS_MARK = 20;
+const LB_KEY = "cbrnChallenge.leaderboard.vol3";
+
+const ROUNDS = [
+  {lvl:1, name:"Bronze", cls:"Bronze", desc:"The AHLS toxic syndrome framework: the five chemical toxidromes, the treatment paradigm, mechanisms and first-line antidotes."},
+  {lvl:2, name:"Silver", cls:"Silver", desc:"Technician analysis: NFPA 470 structure, classification, placards and papers, container specifications and the behaviour model."},
+  {lvl:3, name:"Gold",   cls:"Gold",   desc:"Technician planning and implementation: monitoring strategy, PPE selection, product control, technical decon and termination."},
+  {lvl:4, name:"CBRN Master", cls:"Master", desc:"Technician and AHLS combined at depth: antidote pharmacology, risk-based response, and the judgement calls that decide outcomes."}
+];
+
+const Q = [
+/* ---------- ROUND 1 : AHLS TOXIC SYNDROMES ---------- */
+{l:1,c:"AHLS Framework",q:"AHLS teaches five chemical toxic syndromes. Which of the following is NOT one of them?",
+ a:["Opioid toxidrome","Irritant gas toxidrome","Corrosive toxidrome","Cholinergic toxidrome"],
+ e:"The five AHLS toxidromes are irritant gas, asphyxiant, corrosive, hydrocarbon and halogenated hydrocarbon, and cholinergic. Opioid and anticholinergic toxidromes are classic medical toxidromes but sit outside the AHLS hazmat five."},
+{l:1,c:"AHLS Framework",q:"What is the central idea behind the AHLS toxidrome approach?",
+ a:["Recognize and treat the toxic syndrome from clinical findings, because the specific agent is often unknown or confirmed only much later","Withhold treatment until the chemical is positively identified","Treat every exposure with the same protocol","Rely on the detector reading rather than the patient"],
+ e:"At real incidents the product name arrives late or never. Grouping agents by the syndrome they produce lets you start correct treatment from the patient in front of you."},
+{l:1,c:"AHLS Framework",q:"Under the AHLS Poisoning Treatment Paradigm, what comes first for a poisoned patient?",
+ a:["Airway, breathing, circulation and supportive care, alongside decontamination, before any thought of a specific antidote","Antidote administration before anything else","Laboratory confirmation of the agent","Gastric lavage in all cases"],
+ e:"Supportive care saves most poisoned patients. Antidotes exist for only a minority of agents, and they are an addition to good resuscitation, never a replacement for it."},
+{l:1,c:"AHLS Toxidromes",q:"Which agents classically produce the irritant gas toxidrome?",
+ a:["Ammonia, chlorine, phosgene and formaldehyde","Carbon monoxide, cyanide and hydrogen sulfide","Toluene, xylene and gasoline","Organophosphates and carbamates"],
+ e:"The irritant gas toxidrome presents as mucous membrane irritation, cough, bronchospasm and, in severe cases, non-cardiogenic pulmonary edema. Water solubility determines how fast and how deep the injury appears."},
+{l:1,c:"AHLS Toxidromes",q:"Within the asphyxiant toxidrome, what separates a simple asphyxiant from a chemical asphyxiant?",
+ a:["A simple asphyxiant displaces oxygen from the air, while a chemical asphyxiant interferes with oxygen transport or cellular use","A simple asphyxiant is always fatal and a chemical one is not","Simple asphyxiants are gases and chemical asphyxiants are liquids","There is no clinical difference"],
+ e:"Nitrogen, methane, propane and carbon dioxide displace oxygen. Carbon monoxide, cyanide, hydrogen sulfide and methemoglobin formers leave the oxygen in the air but block its transport or use."},
+{l:1,c:"AHLS Toxidromes",q:"A patient in the corrosive toxidrome has an alkali burn. Why is this often worse than an equivalent acid burn?",
+ a:["Alkalis cause liquefaction necrosis, dissolving tissue and penetrating deeper, while acids cause coagulation necrosis that tends to limit further penetration","Alkalis are always more concentrated","Acids cannot injure the eye","Alkalis cause no pain so they are ignored"],
+ e:"The coagulated eschar from an acid partially self-limits the injury. Alkalis keep dissolving their way in, which is why irrigation must be prolonged and why eye exposures are so serious."},
+{l:1,c:"AHLS Toxidromes",q:"What are the two main dangers in the hydrocarbon and halogenated hydrocarbon toxidrome?",
+ a:["Central nervous system depression and myocardial sensitization to catecholamines, plus aspiration risk with ingestion","Excess secretions and bradycardia","Methemoglobin formation","Thyroid uptake of radioiodine"],
+ e:"Solvents depress the CNS and make the heart irritable, so exertion, fright or exogenous epinephrine can precipitate ventricular dysrhythmia. Aspirated hydrocarbons also cause a chemical pneumonitis."},
+{l:1,c:"AHLS Toxidromes",q:"The muscarinic effects of the cholinergic toxidrome are remembered as SLUDGE or DUMBELS. What does the B in DUMBELS stand for?",
+ a:["Bronchorrhea and bronchospasm, with bradycardia","Bleeding","Blindness","Burns"],
+ e:"DUMBELS is Diarrhea, Urination, Miosis, Bronchorrhea and Bronchospasm and Bradycardia, Emesis, Lacrimation, Salivation. Bronchorrhea and bronchospasm are what kill, which is why atropine is titrated to drying the chest."},
+{l:1,c:"AHLS Toxidromes",q:"The nicotinic effects of cholinergic poisoning are remembered with the days of the week, MTWtHF. What does the M stand for?",
+ a:["Mydriasis, or pupillary dilation","Miosis","Muscle relaxation","Metabolic alkalosis"],
+ e:"MTWtHF is Mydriasis, Tachycardia, Weakness, Hypertension and Hyperglycemia, Fasciculations. Nicotinic signs can mask the expected muscarinic picture, so a tachycardic patient with normal pupils can still be cholinergic."},
+{l:1,c:"AHLS Toxidromes",q:"A highly water-soluble irritant gas and a poorly soluble one are both inhaled. How do the injuries differ?",
+ a:["The soluble gas injures the eyes and upper airway immediately, while the poorly soluble gas reaches the alveoli and causes delayed pulmonary edema","Both injure the alveoli identically","The soluble gas is always more lethal","Solubility only affects skin injury"],
+ e:"Ammonia and hydrogen chloride dissolve in the moist upper airway, giving immediate warning that drives people away. Phosgene and nitrogen dioxide give little warning and strike hours later."},
+{l:1,c:"AHLS Toxidromes",q:"Which mechanism describes carbon monoxide toxicity most completely?",
+ a:["It binds hemoglobin with far greater affinity than oxygen, shifts the oxyhemoglobin curve leftward, and also binds cytochrome oxidase and myoglobin","It simply displaces oxygen from the air","It converts hemoglobin to methemoglobin","It causes direct alveolar corrosion"],
+ e:"CO does more than occupy binding sites. The leftward curve shift impairs oxygen release to tissue, and cellular and cardiac effects explain the delayed neurological sequelae."},
+{l:1,c:"AHLS Toxidromes",q:"How do cyanide and hydrogen sulfide produce their toxicity?",
+ a:["Both inhibit cytochrome oxidase, halting aerobic metabolism and forcing anaerobic metabolism with severe lactic acidosis","Both convert hemoglobin to methemoglobin","Both displace oxygen from the atmosphere","Both cause direct lung corrosion only"],
+ e:"Blocking the final step of the electron transport chain means cells cannot use the oxygen being delivered. The hallmark is profound lactic acidosis with normal or high venous oxygen saturation."},
+{l:1,c:"AHLS Toxidromes",q:"Which finding suggests methemoglobinemia rather than another asphyxiant?",
+ a:["Cyanosis unresponsive to oxygen, SpO2 that plateaus near 85 percent, and chocolate-brown blood","Cherry-red skin and a normal SpO2","Rotten egg odour with greenish skin","Pinpoint pupils with wet secretions"],
+ e:"Methemoglobin cannot carry oxygen and it fools standard two-wavelength pulse oximetry toward roughly 85 percent regardless of the true saturation. Co-oximetry gives the real figure."},
+{l:1,c:"AHLS Toxidromes",q:"A patient has ingested a petroleum distillate. What must be avoided?",
+ a:["Inducing emesis, because aspiration of low-viscosity hydrocarbons causes severe chemical pneumonitis","Giving oxygen","Cardiac monitoring","Intravenous fluids"],
+ e:"Low viscosity and low surface tension let hydrocarbons spread rapidly across the lung if they are brought back up. Protect the airway and avoid anything that provokes vomiting."},
+{l:1,c:"AHLS Toxidromes",q:"How does carbamate poisoning differ from organophosphate poisoning?",
+ a:["Carbamate inhibition of cholinesterase is spontaneously reversible within hours and does not age, so the illness is usually shorter and oximes are often unnecessary","Carbamates are not cholinergic agents","Carbamates always cause more severe illness","Atropine does not work for carbamates"],
+ e:"The carbamate-enzyme bond hydrolyses on its own. Atropine remains the mainstay. Oxime use in pure carbamate poisoning is debated and usually reserved for severe or mixed exposures."},
+{l:1,c:"AHLS Antidotes",q:"What is the correct clinical endpoint for atropine in cholinergic poisoning?",
+ a:["Drying of bronchial secretions and improved ventilation, not pupil size or heart rate","A heart rate above 140","Fully dilated pupils","Resolution of fasciculations"],
+ e:"Patients die of their secretions. Titrate to a dry chest and adequate oxygenation. Severe poisoning has required very large cumulative doses, far beyond a standard ampoule."},
+{l:1,c:"AHLS Antidotes",q:"What does pralidoxime do that atropine does not?",
+ a:["It reactivates acetylcholinesterase, addressing nicotinic effects such as weakness and fasciculations","It dries secretions","It sedates the patient","It reverses opioid effects"],
+ e:"Atropine blocks muscarinic receptors but does nothing at the nicotinic ones. Oximes restore the enzyme itself, which is why respiratory muscle weakness improves with pralidoxime but not with atropine alone."},
+{l:1,c:"AHLS Framework",q:"Where does decontamination sit in the management of a chemically poisoned patient?",
+ a:["It is itself a treatment, stopping ongoing absorption, and it runs alongside life-saving interventions rather than after them","It is always completed before any medical care","It is only needed for radiological agents","It is a hospital responsibility only"],
+ e:"Every minute of continued contact is continued dosing. Life-saving interventions can be delivered by appropriately protected responders during decontamination."},
+{l:1,c:"Toxicology",q:"Which route of exposure generally produces the fastest systemic effects?",
+ a:["Inhalation, because of the enormous alveolar surface area and direct access to the circulation","Dermal through intact skin","Ingestion","Ocular"],
+ e:"The lungs offer roughly 70 square metres of absorbing surface with no first-pass metabolism. Injection is faster still but is rare in hazmat work outside of a puncture injury."},
+{l:1,c:"Toxicology",q:"What does the principle attributed to Paracelsus, that the dose makes the poison, mean in practice?",
+ a:["Toxicity depends on dose and exposure conditions, so any substance can be harmful at sufficient dose and many are tolerable at low dose","Some chemicals are safe at any dose","Dose only matters for ingested substances","Every chemical is equally toxic"],
+ e:"This underpins exposure limits and risk-based response. It is also why concentration and duration, not just the name of the chemical, drive your decisions."},
+{l:1,c:"Toxicology",q:"What is the difference between LD50 and LC50?",
+ a:["LD50 is the dose lethal to half an exposed population, usually by ingestion or dermal route; LC50 is the airborne concentration lethal to half, over a stated exposure time","They are the same measurement","LD50 applies only to humans","LC50 measures corrosivity"],
+ e:"LC50 must always be quoted with an exposure time, such as one hour. Smaller numbers mean greater toxicity, and these values underpin the TIH hazard zones."},
+{l:1,c:"Toxicology",q:"A chemical has a published skin notation on its exposure limit. What does that tell the technician?",
+ a:["Significant absorption can occur through intact skin, so respiratory protection alone will not prevent overexposure","The chemical causes a rash","The limit applies only to skin contact","Gloves are optional"],
+ e:"A skin notation changes PPE selection entirely. Agents such as phenol, aniline, nitrobenzene and many pesticides can poison systemically through skin even when the air is clean."},
+{l:1,c:"AHLS Antidotes",q:"Which statement about antidotes in hazmat medicine is most accurate?",
+ a:["Specific antidotes exist for only a minority of hazardous materials, so supportive care remains the foundation of treatment","Every hazardous material has a specific antidote","Antidotes should be given before supportive care","Antidotes replace the need for decontamination"],
+ e:"Cyanide, cholinergic agents, methemoglobin formers, hydrofluoric acid and a handful of others have true antidotes. For most exposures, airway, oxygen, fluids and monitoring are the treatment."},
+{l:1,c:"AHLS Framework",q:"Why is lactate useful in the assessment of a possible chemical asphyxiant exposure?",
+ a:["Blocked aerobic metabolism forces anaerobic metabolism, so a markedly elevated lactate supports cyanide or hydrogen sulfide toxicity in the right setting","Lactate falls in cyanide poisoning","Lactate is specific for carbon monoxide","Lactate rules out all chemical exposures"],
+ e:"In smoke inhalation, a very high lactate with altered mental status and hypotension is a recognized indicator supporting cyanide toxicity and the use of hydroxocobalamin."},
+{l:1,c:"AHLS Toxidromes",q:"A patient exposed to an unknown gas has stridor, drooling and a hoarse voice. What does this indicate?",
+ a:["Significant upper airway injury with impending obstruction, requiring early airway management before swelling makes it impossible","A mild exposure needing observation only","A cholinergic toxidrome","Methemoglobinemia"],
+ e:"Hoarseness, stridor and drooling after an irritant or corrosive exposure are warnings of airway compromise. The window for securing an airway closes quickly as edema develops."},
+
+/* ---------- ROUND 2 : ANALYZING THE INCIDENT ---------- */
+{l:2,c:"NFPA 470",q:"NFPA 470 (2022) was created by consolidating which earlier standards?",
+ a:["NFPA 472, NFPA 473 and NFPA 1072","NFPA 1001 and NFPA 1021","NFPA 704 and NFPA 30","NFPA 1500 and NFPA 1582"],
+ e:"NFPA 470 combines the responder competencies of 472, the EMS competencies of 473 and the professional qualifications of 1072 into one standard, part of NFPA's emergency response consolidation project."},
+{l:2,c:"NFPA 470",q:"Which chapter of NFPA 470 (2022) contains the Hazardous Materials Technician job performance requirements used for certification?",
+ a:["Chapter 11","Chapter 5","Chapter 7","Chapter 4"],
+ e:"Certifying bodies test technicians against Chapter 11. Awareness sits in Chapter 5, Operations in Chapter 7, and the operations mission-specific competencies in Chapter 9."},
+{l:2,c:"NFPA 470",q:"A responder is trained to take defensive actions only, without attempting to stop the release at its source. What level is this?",
+ a:["Operations level","Awareness level","Technician level","Incident Commander"],
+ e:"Awareness recognizes and reports. Operations acts defensively from a safe distance. Technician takes offensive action, approaching the container to control the release."},
+{l:2,c:"Classification",q:"A placard shows Class 4.3. What does that division mean, and what is the critical tactical implication?",
+ a:["Dangerous when wet, meaning the material releases flammable or toxic gas on contact with water, so water must not be used","Flammable solid, so water is the preferred agent","Spontaneously combustible, so the material must be kept dry and cool","Organic peroxide requiring temperature control"],
+ e:"Class 4 divides into 4.1 flammable solids, 4.2 spontaneously combustible and 4.3 dangerous when wet. Materials such as calcium carbide, sodium and magnesium phosphide demand dry agents, not water."},
+{l:2,c:"Classification",q:"Why do many organic peroxides (Class 5.2) require temperature control during transport?",
+ a:["They are thermally unstable and can self-accelerate decomposition above a critical temperature, leading to violent reaction or explosion","They freeze and crack their containers","They are only flammable when cold","Temperature affects their colour coding"],
+ e:"Each has a self-accelerating decomposition temperature. Once exceeded, decomposition generates its own heat and runs away. Loss of refrigeration on a trailer is itself an emergency."},
+{l:2,c:"Classification",q:"A material is classified Division 6.1 and also carries an inhalation hazard notation. What does this signal to the technician?",
+ a:["It is a toxic-by-inhalation material with assigned hazard zone, and ERG green-page isolation distances will apply","It is only hazardous if swallowed","It is a radioactive material","It is a corrosive liquid with no vapour hazard"],
+ e:"TIH materials carry a hazard zone from A to D based on LC50, drive the inhalation hazard marking, and are highlighted in the ERG yellow and blue pages for Table 1 distances."},
+{l:2,c:"Shipping Papers",q:"What are shipping papers called on each mode of transport?",
+ a:["Bill of lading by road, waybill or consist by rail, air waybill with shipper's declaration by air, and dangerous cargo manifest by vessel","They are called a bill of lading on every mode","Only road shipments require papers","Rail uses a dangerous cargo manifest"],
+ e:"Knowing the name and the usual location speeds up identification. By road the papers are in the cab, by rail with the crew or the train documents, and by vessel on the bridge."},
+{l:2,c:"Shipping Papers",q:"Under Canadian Transportation of Dangerous Goods rules, what is an ERAP?",
+ a:["An Emergency Response Assistance Plan, required for certain higher-risk goods, giving responders access to the shipper's specialized response capability","A placard type","A driver's licence endorsement","A type of pressure vessel"],
+ e:"An ERAP provides technical advice and specialized response resources for the goods it covers. The plan number and an activation telephone number appear on the shipping document."},
+{l:2,c:"Shipping Papers",q:"What is CANUTEC?",
+ a:["The Canadian Transport Emergency Centre, operated by Transport Canada, providing 24-hour technical advice to responders at dangerous goods incidents","A provincial fire training agency","The Canadian placarding standard","A respirator certification body"],
+ e:"CANUTEC produces the ERG with its US and Mexican partners and gives live emergency advice. The number should be in every response plan and on the apparatus."},
+{l:2,c:"WHMIS / SDS",q:"How many sections does a WHMIS 2015 safety data sheet contain, and which section gives physical and chemical properties?",
+ a:["Sixteen sections, with physical and chemical properties in Section 9","Eight sections, with properties in Section 3","Twenty-four sections, with properties in Section 12","Twelve sections, with properties in Section 7"],
+ e:"The GHS-aligned 16-section format is consistent worldwide. Section 4 is first aid, Section 5 firefighting, Section 8 exposure controls and PPE, Section 9 physical and chemical properties."},
+{l:2,c:"NFPA 704",q:"On an NFPA 704 diamond, what do the four quadrants represent?",
+ a:["Blue health, red flammability, yellow instability and white special hazards","Blue flammability, red toxicity, yellow radioactivity and white corrosivity","All four are toxicity ratings for different routes","Blue is reactivity and red is health"],
+ e:"The white quadrant carries W with a bar for water reactivity, OX for oxidizer and SA for simple asphyxiant. Ratings run 0 to 4, with 4 the most severe."},
+{l:2,c:"NFPA 704",q:"What is the key limitation of the NFPA 704 placard for a responder?",
+ a:["It is designed for fixed facilities and rates the hazards of the worst material present, without naming the chemical or its quantity","It gives exact chemical names","It is used on transport vehicles instead of placards","It indicates the required PPE level"],
+ e:"The 704 diamond is a rapid warning, not an identification. You still need the inventory, the SDS and site personnel to know what is actually in the building."},
+{l:2,c:"GEBMO",q:"In the General Emergency Behaviour Model, what is the correct order of events?",
+ a:["Stress, breach, release, engulfment, contact or impingement, then harm","Release, stress, harm, breach, contact","Harm, contact, release, stress, breach","Breach, stress, engulfment, release, harm"],
+ e:"GEBMO lets a technician predict what will happen next rather than react to what already happened. Each stage is a point where intervention can break the sequence."},
+{l:2,c:"GEBMO",q:"A pressure vessel fails catastrophically into several large pieces under fire conditions. Which breach type is this?",
+ a:["Disintegration, or in the case of a pressure container, violent rupture producing fragments","A puncture","A split or tear","Attachments opening"],
+ e:"Breach types include disintegration, runaway cracking, attachments opening or breaking, puncture, and split or tear. The breach type governs how fast the product leaves and how far fragments travel."},
+{l:2,c:"GEBMO",q:"A liquefied compressed gas escapes from a small hole in the vapour space of a tank. Which dispersion pattern should you expect?",
+ a:["A plume, since the escaping gas is carried and shaped by the wind","A pool on the ground only","A hemispheric pattern","A stream following terrain"],
+ e:"Patterns include hemispheric, cloud, plume, cone, stream, pool and irregular. The pattern tells you where to monitor, where to place crews and who is downwind."},
+{l:2,c:"Containers",q:"A cargo tank truck has an oval cross-section, recessed manholes and a low working pressure of only a few psi. What is it, and what does it usually carry?",
+ a:["An MC-306 or DOT-406, carrying flammable and combustible liquids such as gasoline and diesel","An MC-331 carrying propane","An MC-338 carrying cryogenic liquids","An MC-312 carrying corrosives"],
+ e:"The oval profile and low pressure are the giveaways. These trailers commonly carry up to about 9,000 US gallons in compartments, with bottom loading and vapour recovery fittings."},
+{l:2,c:"Containers",q:"Which cargo tank is round or horseshoe shaped, often has external stiffening rings, and operates at a moderate pressure of roughly 25 to 40 psi?",
+ a:["MC-307 or DOT-407, typically carrying flammable liquids and chemicals, sometimes with a rubber lining","MC-306 or DOT-406","MC-331","MC-338"],
+ e:"The 407 is the chemical hauler. A double-shell or lined version indicates a more aggressive product, and the stiffening rings distinguish it from the oval 406."},
+{l:2,c:"Containers",q:"A small-diameter circular cargo tank has prominent external stiffening rings and heavy valving at the top rear. What is it carrying?",
+ a:["Corrosives, in an MC-312 or DOT-412","Cryogenic oxygen","Liquefied petroleum gas","Dry bulk cement"],
+ e:"Corrosive liquids are dense, so the tank is small in diameter to keep weight legal. Top discharge keeps the valves out of the product, and the rings resist the vacuum of unloading."},
+{l:2,c:"Containers",q:"An MC-331 cargo tank is involved in a fire. What makes this container type particularly dangerous?",
+ a:["It is a single-shell high-pressure vessel, commonly 100 to 500 psi, carrying liquefied gases such as propane or anhydrous ammonia, with BLEVE potential","It operates at atmospheric pressure","It is double-walled and vacuum insulated","It only carries dry bulk solids"],
+ e:"Rounded heads and a bolted manway identify it. Flame impingement on the vapour space above the liquid line is what leads to BLEVE, so withdrawal distances must be generous."},
+{l:2,c:"Containers",q:"What distinguishes an MC-338 cargo tank?",
+ a:["It is an insulated, vacuum-jacketed vessel for cryogenic liquids, which normally vents to relieve boil-off pressure","It carries only corrosives","It is an open-top dump trailer","It operates above 500 psi continuously"],
+ e:"Venting is normal operation, not a leak. The hazards are extreme cold, asphyxiation from the expanding gas, oxygen enrichment with LOX, and embrittlement of steel and skin."},
+{l:2,c:"Containers",q:"How does a DOT-117 rail tank car differ from the older DOT-111?",
+ a:["The 117 adds a thicker shell, a jacket with thermal protection, full-height head shields, top fittings protection and a bottom outlet handle that cannot catch during derailment","There is no difference beyond the number","The 117 is a pressure car for chlorine","The 111 is newer and stronger"],
+ e:"The upgrade followed crude oil and ethanol unit train derailments, including Lac-Megantic. Knowing the car spec tells you how much protection the shell actually offers."},
+{l:2,c:"Containers",q:"A rail tank car has all of its fittings grouped under a single protective housing on top, with no bottom outlet. What does this tell you?",
+ a:["It is a pressure tank car, such as a DOT-105, 112 or 114, carrying a liquefied compressed gas such as chlorine, ammonia or LPG","It is a general service non-pressure car","It is a covered hopper for dry bulk","It carries only non-hazardous commodities"],
+ e:"Pressure cars hide everything under one protective housing. Non-pressure cars show multiple separate fittings and often have a bottom outlet valve."},
+{l:2,c:"Containers",q:"An intermodal tank is surrounded by a full box frame with a working pressure around 100 psi and fittings under a protective housing. What does this indicate?",
+ a:["A pressure intermodal tank carrying a liquefied gas, as distinct from the lower-pressure IM-101 and IM-102 types","A standard IM-102 carrying a mild chemical","A refrigerated food container","An empty frame with no tank"],
+ e:"IM-101 handles higher-pressure liquids up to roughly 100 psi, IM-102 lower-pressure products up to about 25 psi, and pressure intermodal tanks go well above both. Markings on the data plate confirm the type."},
+{l:2,c:"Containers",q:"Why does the shape of a compressed gas cylinder valve outlet matter to a technician?",
+ a:["CGA standardized connections are deliberately incompatible between gas families, so the fitting itself helps identify the contents and prevents dangerous mis-connection","All cylinder valves are interchangeable","The fitting indicates the cylinder's age only","Valve outlets are decorative"],
+ e:"Thread direction and shape differ by gas family, with left-hand threads common on flammables. Never force a connection, and never rely on cylinder colour, which is not standardized across jurisdictions in Canada."},
+{l:2,c:"Classification",q:"A technician must estimate the quantity released from a horizontal cylindrical tank. What information is essential?",
+ a:["Tank dimensions and capacity, the level of product before and after, the size and location of the breach, and the time elapsed","Only the colour of the tank","Only the placard number","Only the weather conditions"],
+ e:"Estimating the quantity and the release rate drives everything that follows: how long it will run, how far it will spread, how much foam or absorbent is needed, and how big the evacuation must be."},
+
+/* ---------- ROUND 3 : PLANNING & IMPLEMENTING ---------- */
+{l:3,c:"Detection & Monitoring",q:"What is the generally taught sequence for air monitoring on an unknown atmosphere entry?",
+ a:["Radiation, then corrosivity, then oxygen, then flammability, then toxics","Toxics first, then oxygen, then radiation","Flammability first, then radiation","Any order, since all sensors read simultaneously"],
+ e:"Radiation is checked first because it cannot be sensed and needs no entry. Corrosivity protects the instrument and the entrant. Oxygen must precede the LEL reading because catalytic sensors depend on it."},
+{l:3,c:"Detection & Monitoring",q:"Why must the oxygen reading be interpreted before the LEL reading on a catalytic bead instrument?",
+ a:["The catalytic bead needs sufficient oxygen to burn the sample gas, so a low-oxygen atmosphere produces falsely low LEL readings","Oxygen damages the LEL sensor","LEL sensors only work above 25 percent oxygen","The order is purely conventional"],
+ e:"Below roughly 10 percent oxygen the bead cannot oxidize the gas and the LEL channel under-reads badly. Infrared LEL sensors avoid this but cannot detect hydrogen."},
+{l:3,c:"Detection & Monitoring",q:"What is the practical difference between a PID and an FID?",
+ a:["A PID ionizes with ultraviolet light and cannot see methane, while an FID uses a hydrogen flame, detects methane and most organics, but needs fuel and is affected differently by interferences","They are the same instrument","A PID detects only inorganic gases","An FID measures oxygen"],
+ e:"The PID is simpler and intrinsically safe for field screening of VOCs. The FID covers a wider range including methane but is heavier, needs hydrogen, and both give total readings rather than identifying compounds."},
+{l:3,c:"Detection & Monitoring",q:"What is pH paper used for during a hazmat entry, and what is its limitation?",
+ a:["It identifies corrosive liquids and vapours as acidic or basic, but gives no chemical identity and needs moisture to react","It identifies the exact chemical present","It measures flammability","It detects radiation"],
+ e:"Wetted pH paper on a sampling pole is quick and cheap. Combined with fluoride test paper, oxidizer strips and water finding paper it forms a basic characterization kit for an unknown liquid."},
+{l:3,c:"Detection & Monitoring",q:"Which radiation instrument is best suited to measuring a high gamma dose rate in a hot zone?",
+ a:["An ion chamber, which handles high fields accurately without saturating","A pancake Geiger-Muller probe, which saturates at high dose rates","A personal alarming dosimeter alone","A sodium iodide scintillator, which is best for very high fields"],
+ e:"Match the instrument to the task. GM pancake probes are for low-level contamination surveys, scintillators for sensitive detection and isotope work, and ion chambers for accurate high dose rate measurement."},
+{l:3,c:"PPE Selection",q:"A chemical compatibility chart lists a breakthrough time of 30 minutes for a suit material. What does that mean?",
+ a:["Under test conditions the chemical was first detected on the inside of the material after 30 minutes, so working time must be well under that figure","The suit can be worn safely for exactly 30 minutes","The suit will be destroyed after 30 minutes","The chemical cannot penetrate for 30 hours"],
+ e:"Test conditions rarely match the scene, with temperature, flexing, abrasion and mixtures all shortening real breakthrough. Build in a large margin and treat the suit as expended afterwards."},
+{l:3,c:"PPE Selection",q:"When is Level A protection indicated over Level B?",
+ a:["When the vapour or gas present can injure through skin or eyes, or the substance is unidentified with a high potential for skin hazard","Whenever SCBA is worn","Only when the product is a liquid","Only for radiological incidents"],
+ e:"Level A and B both use SCBA, so the difference is skin protection. A totally encapsulating vapour-tight suit is justified by a skin-absorbable or skin-corrosive vapour, not by respiratory hazard alone."},
+{l:3,c:"PPE Selection",q:"Why is there no single chemical protective suit material suitable for all hazardous materials?",
+ a:["Each polymer resists some chemical families and is permeated rapidly by others, so selection must be made against the specific product using compatibility data","Because manufacturers do not test their products","Because all materials perform identically","Because suits are selected by colour"],
+ e:"A material excellent against acids may fail quickly against a solvent. Multi-layer laminates broaden coverage but there is still no universal suit, and mixtures are the hardest case of all."},
+{l:3,c:"PPE Selection",q:"What is the purpose of pre-entry and post-entry medical monitoring for hazmat entry teams?",
+ a:["To establish baseline vital signs and detect heat stress, dehydration or early exposure effects, and to exclude members who should not enter","To satisfy paperwork only","To replace the need for rehab","To determine suit size"],
+ e:"Typically vital signs, temperature, weight and mental status before and after. Encapsulating suits prevent evaporative cooling, so heat stress is often the most likely injury of the day."},
+{l:3,c:"PPE Selection",q:"What is the minimum staffing arrangement for an offensive entry at a hazmat incident?",
+ a:["An entry team of at least two working together, with an equally equipped backup team standing by, plus decontamination established before entry","One technician entering alone with radio contact","Two entrants with no backup team","A backup team that dresses only if something goes wrong"],
+ e:"The backup must be dressed, equipped and ready before the entry team crosses the line. A backup team that starts donning after the mayday arrives far too late."},
+{l:3,c:"Product Control",q:"What is the difference between absorption and adsorption?",
+ a:["An absorbent draws the liquid into itself like a sponge, while an adsorbent holds the material on its surface","They are the same process","Absorption works only on gases","Adsorption applies only to radioactive materials"],
+ e:"Both leave you with a contaminated solid that must be handled as waste, and neither changes the chemical. Compatibility matters, as some absorbents react with oxidizers or acids."},
+{l:3,c:"Product Control",q:"A flammable liquid is running toward a storm drain. Which defensive tactic places a barrier directly in the path to stop the flow?",
+ a:["Diking","Diversion","Retention","Vapour dispersion"],
+ e:"Diking blocks, diversion redirects to a safer area, retention creates a holding area and damming blocks a waterway while allowing water to pass. All four buy time without approaching the container."},
+{l:3,c:"Product Control",q:"What is the difference between vapour suppression and vapour dispersion?",
+ a:["Suppression covers the product, usually with foam, to stop vapour production, while dispersion uses water spray or ventilation to dilute and move a vapour cloud","They are the same tactic","Suppression uses fans and dispersion uses foam","Both require entry to the container"],
+ e:"Suppression attacks the source, dispersion attacks the cloud. Dispersing with water has consequences: runoff becomes contaminated, and water on a water-reactive product makes things worse."},
+{l:3,c:"Product Control",q:"What is the main caution when considering neutralization of a spilled corrosive?",
+ a:["Neutralization is strongly exothermic and can generate heat, splashing and gas, and it increases the total volume of material to manage","It is always the preferred first tactic","It works instantly with no byproducts","It reduces the volume of material"],
+ e:"Neutralization is usually a last resort for small, well-controlled spills by trained teams with the right agent. It is never done on a person."},
+{l:3,c:"Product Control",q:"Before attempting to plug or patch a leaking container, what must the technician confirm?",
+ a:["That the container is structurally sound enough to tolerate the work, that the product is compatible with the patching materials, and that pressure has been considered","Only that a patch kit is available","Only that the weather is clear","Nothing, patching is always safe"],
+ e:"Hammering a plug into a stressed or corroded shell can enlarge the breach. Pressure, product compatibility, static control and an escape route all need answering first."},
+{l:3,c:"Decontamination",q:"In a standard technical decontamination corridor, which way should the corridor run relative to the zones?",
+ a:["From the hot zone through the warm zone to the cold zone, uphill and upwind of the release where possible, with a single controlled entry and exit point","From the cold zone into the hot zone","Downhill and downwind to let runoff drain away","In any direction, as long as water is available"],
+ e:"Uphill and upwind keeps the corridor out of the plume and keeps runoff from flowing back through it. One controlled access point prevents contamination bypassing the line."},
+{l:3,c:"Decontamination",q:"How should monitoring instruments and sampling equipment used in the hot zone be handled?",
+ a:["Decontaminated according to the manufacturer's guidance, or bagged and isolated if they cannot be decontaminated, and documented either way","Returned straight to the apparatus","Rinsed in the same water used for personnel","Discarded in regular garbage"],
+ e:"Instruments can carry contamination back to the station and give false readings afterwards. Some sensors are damaged by decon solutions, so manufacturer guidance governs."},
+{l:3,c:"Decontamination",q:"What is the purpose of a decontamination effectiveness check?",
+ a:["To confirm with monitoring or testing that contamination has actually been removed before a person or item leaves the corridor","To time how long decon takes","To count the number of patients processed","To test the water supply"],
+ e:"Depending on the agent this may be a survey meter, pH paper, a PID or a visual and wipe check. Assuming decon worked is how contamination reaches the cold zone and the hospital."},
+{l:3,c:"Termination",q:"What are the three recognized phases of incident termination?",
+ a:["Debriefing, post-incident analysis and critique","Dispatch, response and recovery","Triage, treatment and transport","Entry, decon and rehab"],
+ e:"The debriefing happens on scene while details are fresh, covering exposures and signs to watch for. The analysis reconstructs what happened, and the critique evaluates performance to change practice."},
+{l:3,c:"Termination",q:"Why must exposure records be created and retained after a hazmat incident?",
+ a:["To document who was exposed, to what, for how long and at what level, supporting later medical follow-up and compensation claims that may arise years afterward","Only to satisfy the incident commander","They are optional if nobody felt ill","Only for radiological incidents"],
+ e:"Many occupational illnesses appear long after the event. Without a record linking the worker to the exposure, a later claim is very difficult. In BC this is also a WorkSafeBC expectation."},
+{l:3,c:"Site Safety Plan",q:"What should a hazmat site safety plan contain?",
+ a:["Hazard assessment, zone boundaries, PPE and respiratory protection requirements, monitoring plan, decon procedures, medical and emergency signals, and communications","Only the names of the entry team","Only the weather forecast","Only the product name"],
+ e:"The plan is a written control document briefed to everyone operating on scene. Writing it forces the decisions that otherwise get made by default in the middle of the problem."},
+{l:3,c:"Detection & Monitoring",q:"Your instrument has an alarm set at 10 percent of the LEL. What should happen when it sounds during an entry?",
+ a:["Follow the pre-briefed action level: typically stop, assess, and withdraw if the reading continues to climb, because the margin before a flammable atmosphere is shrinking","Silence the alarm and continue","Ignore it, as 10 percent is harmless","Increase the alarm set point"],
+ e:"Action levels must be set and briefed before entry, not negotiated in the hot zone. The 10 percent threshold exists so that there is time and distance left when the alarm sounds."},
+{l:3,c:"PPE Selection",q:"An encapsulating suit is to be used in cold weather. What specific problems should be anticipated?",
+ a:["Reduced dexterity, faceshield fogging, suit material becoming stiff and more prone to cracking, and instrument and SCBA performance falling off","None, cold improves suit performance","Heat stress is impossible in cold weather","Breakthrough times become infinite"],
+ e:"Cold does not remove heat stress risk, since the suit still traps metabolic heat, but it adds brittleness and condensation. Pre-warm equipment and shorten work cycles."},
+{l:3,c:"Product Control",q:"A water-reactive solid is burning inside a warehouse. What is the fundamental tactical decision?",
+ a:["Do not apply water; consider a dry agent, isolation and a defensive, let-it-burn strategy while protecting exposures","Apply large volumes of water immediately","Apply foam to smother it","Ventilate with positive pressure fans and advance a hose line"],
+ e:"Water on metals such as sodium, magnesium or on carbide and phosphides liberates flammable or toxic gas and can cause explosion. Protecting exposures while the material consumes itself is often the correct choice."},
+{l:3,c:"Detection & Monitoring",q:"Why does a technician document monitoring readings with time, location and height during an incident?",
+ a:["Because the readings form the evidence base for zone boundaries, PPE decisions and later exposure records, and trends over time matter as much as single readings","Because the incident commander requires paperwork","Only for radiological incidents","To calibrate the instrument afterwards"],
+ e:"A single reading is a snapshot. The trend tells you whether a plume is growing or dissipating, and the record later justifies every decision made and supports exposure follow-up."},
+
+/* ---------- ROUND 4 : CBRN MASTER ---------- */
+{l:4,c:"AHLS Antidotes",q:"A fire victim is unresponsive and hypotensive with soot in the airway. Which combination best reflects AHLS thinking?",
+ a:["Assume combined carbon monoxide and cyanide toxicity, give high-flow oxygen immediately and consider hydroxocobalamin, since treating only one of the two leaves the other untreated","Treat carbon monoxide alone with oxygen","Treat cyanide alone and withhold oxygen","Wait for carboxyhemoglobin and cyanide levels before treating"],
+ e:"Smoke contains both. Oxygen treats CO and supports cellular oxygen delivery, while hydroxocobalamin binds cyanide. Laboratory cyanide levels take far too long to be useful at the bedside."},
+{l:4,c:"AHLS Antidotes",q:"Why does AHLS favour hydroxocobalamin over the nitrite-based cyanide kit in fire victims?",
+ a:["Nitrites induce methemoglobin and cause vasodilation and hypotension, which is dangerous when carboxyhemoglobin is already reducing oxygen-carrying capacity","Hydroxocobalamin is cheaper","Nitrites are ineffective against cyanide","Hydroxocobalamin works only in laboratory settings"],
+ e:"Creating methemoglobin in a patient who already has significant carboxyhemoglobin compounds the problem. Hydroxocobalamin binds cyanide directly to form cyanocobalamin without that penalty."},
+{l:4,c:"AHLS Antidotes",q:"A patient with severe methemoglobinemia is known to be G6PD deficient. What is the implication?",
+ a:["Methylene blue may be ineffective and can provoke hemolysis, so alternatives such as exchange transfusion or hyperbaric oxygen may be considered in hospital","Methylene blue should be given at double the dose","G6PD deficiency has no bearing on treatment","Methylene blue becomes the only option"],
+ e:"Methylene blue needs NADPH generated through the G6PD pathway to reduce methemoglobin. Without it the drug does not work and can destroy red cells, worsening oxygen delivery."},
+{l:4,c:"AHLS Antidotes",q:"A patient with a concentrated hydrofluoric acid exposure develops a prolonged QT interval and ventricular ectopy. What is driving this?",
+ a:["Fluoride binding calcium and magnesium, producing hypocalcemia and hypomagnesemia with hyperkalemia, which requires aggressive calcium replacement","Direct thermal injury to the myocardium","Methemoglobinemia","Cholinergic stimulation of the heart"],
+ e:"Systemic fluoride toxicity is the lethal part of an HF exposure, and it can arise from a surprisingly small surface area. Cardiac monitoring and early calcium per protocol are the priorities."},
+{l:4,c:"AHLS Antidotes",q:"A severe organophosphate patient has already received 20 mg of atropine and still has copious secretions. What is the correct action?",
+ a:["Continue escalating atropine, since severe poisoning can require very large cumulative doses, while also giving an oxime and a benzodiazepine as indicated","Stop atropine, as the ceiling dose has been reached","Switch to naloxone","Conclude the diagnosis is wrong"],
+ e:"There is no fixed ceiling. Titration is to the clinical endpoint of a dry chest and adequate ventilation. Reported cases have required hundreds of milligrams over the course of treatment."},
+{l:4,c:"AHLS Antidotes",q:"What is the relevance of aging to oxime therapy?",
+ a:["Once the agent-enzyme complex ages, the bond becomes permanent and oximes can no longer reactivate the enzyme, so oximes must be given early","Aging makes oximes more effective","Aging refers to the patient's age","Aging only applies to carbamates"],
+ e:"Aging times vary widely by agent, from roughly two minutes for soman to many hours for some organophosphate pesticides. Atropine and supportive care remain effective regardless."},
+{l:4,c:"AHLS Antidotes",q:"A nerve agent casualty is seizing. Why are benzodiazepines essential in addition to atropine and an oxime?",
+ a:["Atropine and oximes do not reliably stop central seizure activity, and prolonged seizures cause permanent brain injury","Benzodiazepines reverse the cholinesterase inhibition","They replace the need for atropine","They are given only for patient comfort"],
+ e:"Seizures from nerve agents are driven centrally and progress to status epilepticus and brain damage. Generous early benzodiazepine dosing is part of standard nerve agent management."},
+{l:4,c:"AHLS Toxidromes",q:"A solvent-exposed patient in the hydrocarbon toxidrome becomes agitated and develops ventricular tachycardia. What is the specific pharmacological caution?",
+ a:["The myocardium is sensitized to catecholamines, so epinephrine and similar agents may worsen dysrhythmia and should be used with great caution","Epinephrine is the first-line treatment","Beta blockers are contraindicated in all cases","Defibrillation is contraindicated"],
+ e:"Keep the patient calm and still, correct hypoxia, and follow your CPG and medical oversight. Catecholamines are the thing most likely to turn an irritable heart into a dysrhythmic one."},
+{l:4,c:"AHLS Toxidromes",q:"A patient has ingested a strong corrosive. Which interventions are contraindicated?",
+ a:["Inducing emesis, attempting chemical neutralization, and routine activated charcoal, since all risk further injury or obscure endoscopy","Giving oxygen","Establishing intravenous access","Monitoring the airway"],
+ e:"Re-exposing the esophagus on the way back up doubles the injury, neutralization generates heat, and charcoal does not bind corrosives while making endoscopy difficult. Airway, analgesia and transport are the priorities."},
+{l:4,c:"AHLS Toxidromes",q:"A worker inhaled a low-solubility irritant gas, feels fine and wants to go home. What is the correct advice?",
+ a:["Arrange observation, because pulmonary edema from agents such as phosgene or nitrogen dioxide can appear many hours later, and exertion should be avoided meanwhile","Discharge, since the absence of symptoms proves no injury","Give a bronchodilator and discharge","Observe for 15 minutes then release"],
+ e:"The asymptomatic interval is the dangerous feature of these agents. Rest, observation and clear return instructions are the standard, with the period guided by the agent and exposure."},
+{l:4,c:"AHLS Toxidromes",q:"Why is physical exertion specifically harmful after a significant irritant gas exposure?",
+ a:["Exertion increases minute ventilation and cardiac workload, accelerating the development and severity of non-cardiogenic pulmonary edema","Exertion has no effect","Exertion helps clear the gas from the lungs","Only exertion before the exposure matters"],
+ e:"This is why patients are carried rather than walked, kept at rest, and why the historical military instruction for phosgene casualties was enforced rest for a prolonged period."},
+{l:4,c:"AHLS Toxidromes",q:"A patient has an ammonia splash to the eye. What should guide the duration of irrigation?",
+ a:["Irrigate copiously and continue, checking conjunctival pH periodically, until pH has normalized and remains stable","Irrigate for exactly five minutes","Irrigate only until the patient reports relief","Do not irrigate alkali eye injuries"],
+ e:"Alkali eye injury keeps progressing while the pH remains high. Litmus or pH paper in the conjunctival fornix guides when it is safe to stop, and re-checking after a pause confirms stability."},
+{l:4,c:"Risk-Based Response",q:"A technician determines that the risk of any intervention outweighs the benefit. What strategic mode is this?",
+ a:["Non-intervention, meaning isolate, deny entry, protect exposures and let the event run its course","Offensive","Defensive","Rescue"],
+ e:"The three modes are offensive, defensive and non-intervention. Choosing non-intervention is a legitimate decision, not a failure, and it is often the correct one for a BLEVE threat or a massive TIH release."},
+{l:4,c:"Risk-Based Response",q:"What is the fundamental question in risk-based response?",
+ a:["Whether the benefit of the action justifies the risk to responders, given what can realistically still be saved","Whether the team has the equipment available","Whether the incident commander wants action","Whether the media are present"],
+ e:"Risking a great deal to save savable lives can be justified. Risking responders for property, or for people already beyond help, is not. The question has to be asked before every entry."},
+{l:4,c:"Product Control",q:"A spill of a polar solvent such as ethanol is to be blanketed with foam. What type is required and why?",
+ a:["An alcohol-resistant foam, because polar solvents break down standard foam blankets by drawing water out of them","Standard protein foam works equally well","No foam is effective on polar solvents","Any class A foam is suitable"],
+ e:"Polar solvents are miscible with water and destroy a conventional blanket. Alcohol-resistant formulations form a polymer membrane that resists this. Application technique matters as much as foam type."},
+{l:4,c:"Risk-Based Response",q:"Flame is impinging on the vapour space of a propane tank and the relief valve is roaring. Crews cannot apply adequate cooling water. What is the decision?",
+ a:["Withdraw everyone immediately to a substantial distance, because the conditions for BLEVE are present and fragments travel much further than people expect","Advance closer to improve the cooling stream","Vent the tank manually","Apply foam to the flame at the relief valve"],
+ e:"Unprotected flame impingement above the liquid line weakens the steel where there is no liquid to absorb heat. If cooling cannot be sustained from a protected position, the only correct action is withdrawal."},
+{l:4,c:"Evidence",q:"A hazmat incident is suspected to be criminal. How does this change the technician's approach?",
+ a:["Response priorities remain life safety first, but actions, movements and samples must be documented and chain of custody preserved in coordination with police","Response stops until police finish their investigation","Evidence outranks life safety","Nothing changes"],
+ e:"Life safety still comes first, but a technician who photographs the scene, records what was moved and when, and hands samples over properly protects a prosecution that may follow years later."},
+{l:4,c:"Radiation",q:"You need to determine both whether a patient is contaminated and what dose rate a responder is receiving. What instrumentation is appropriate?",
+ a:["A contamination survey instrument such as a GM pancake probe for the patient, plus a dose rate meter and personal alarming dosimeters for responders","A single personal dosimeter covers both needs","A GM pancake probe alone covers both","Neither measurement is possible in the field"],
+ e:"Contamination is measured in counts per minute over a surface, while dose rate is measured in microsieverts per hour at a location. They are different questions requiring different instruments."},
+{l:4,c:"Radiation",q:"How should a turn-back dose be used at a radiological incident?",
+ a:["It is set in advance by the incident commander with radiation protection advice, briefed to entrants, and monitored by alarming dosimeter so the team leaves before reaching it","It is calculated after the incident","It applies only to the incident commander","It is the maximum lifetime dose for a worker"],
+ e:"A turn-back dose set beforehand converts an abstract limit into a concrete trigger. With a stay time calculated from the measured dose rate, the team knows exactly how long the task can run."},
+{l:4,c:"WorkSafeBC Regulation",q:"What does WorkSafeBC expect of an employer whose workers may be exposed to a substance with an established exposure limit?",
+ a:["An exposure control plan with assessment, engineering and administrative controls before PPE, monitoring, training, and records, reviewed regularly","Supply of respirators alone","Verbal warnings to workers","Nothing, unless a worker complains"],
+ e:"The hierarchy of controls is the structure: elimination and substitution, then engineering, then administrative, with PPE last. A plan that jumps straight to respirators will not satisfy an inspection."},
+{l:4,c:"AHLS Framework",q:"A mass casualty chemical incident produces far more patients than your decontamination capacity. How does the AHLS and hazmat approach handle this?",
+ a:["Prioritize disrobing for everyone as the single highest-yield intervention, triage for life-saving interventions, and accept that perfect decontamination of every patient is not achievable","Decontaminate each patient thoroughly in turn regardless of delay","Transport all patients undeconned","Treat nobody until hazmat arrives"],
+ e:"Disrobing removes the majority of contamination and can be done en masse quickly. Insisting on a full corridor for each patient means most receive nothing at all."},
+{l:4,c:"Toxicology",q:"What is the difference between an acute and a chronic health hazard, and why does it matter to a hazmat technician?",
+ a:["Acute effects follow a short high exposure and appear quickly, while chronic effects follow repeated lower exposures over time, which is why routine low-level exposures must still be controlled and documented","Only acute effects matter in emergency response","Chronic effects appear within minutes","There is no practical difference"],
+ e:"The incident is over in hours but the career lasts decades. Carcinogens, sensitizers and organ toxins at sub-acute levels are precisely why exposure records and control measures exist."},
+{l:4,c:"Detection & Monitoring",q:"An unknown liquid must be characterized in the field. What general approach does a technician use?",
+ a:["A sequence of simple tests on a small sample, including radiation, pH, water solubility and reactivity, oxidizer and fluoride screening, and flammability, narrowing the possibilities step by step","A single test identifies any liquid","Smell the sample to identify it","Assume it is the same as the last incident"],
+ e:"Field characterization narrows the family rather than naming the chemical. Each test informs PPE, product control and medical planning, and the sample itself goes to a laboratory for confirmation."},
+{l:4,c:"Risk-Based Response",q:"Why must a technician reassess the strategy throughout an incident rather than setting it once?",
+ a:["Conditions change as containers degrade, weather shifts, product spreads and new information arrives, so a strategy correct at minute ten may be wrong at minute forty","Reassessment is only required if someone is injured","The initial plan is always correct","Reassessment is the incident commander's job alone"],
+ e:"GEBMO is a prediction, not a certainty. Monitoring data, container condition and wind all evolve, and offensive action that was justified can become indefensible within a single operational period."},
+{l:4,c:"AHLS Framework",q:"A patient's presentation matches no single toxic syndrome cleanly, showing features of two. How should this be interpreted?",
+ a:["Mixed or overlapping presentations are common, since many real products produce more than one syndrome, so treat the most immediately life-threatening features first","The assessment must be wrong","Only one syndrome can ever be present","Treatment should be withheld until one syndrome is confirmed"],
+ e:"Combustion products, mixtures and industrial formulations rarely present as a textbook single syndrome. Treat what is killing the patient now and refine as information arrives."}
+];
+
+/* ================= STATE ================= */
+let state = null;
+const $ = id => document.getElementById(id);
+const screens = ["scrStart","scrIntro","scrQ","scrRound","scrEnd"];
+function show(id){ screens.forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0,0); }
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+function loadLB(){ try{ return JSON.parse(localStorage.getItem(LB_KEY)) || []; }catch(e){ return []; } }
+function saveLB(lb){ try{ localStorage.setItem(LB_KEY, JSON.stringify(lb)); }catch(e){} }
+function sortLB(lb){ return lb.sort((a,b)=> b.score - a.score || a.secs - b.secs || a.date.localeCompare(b.date)); }
+function fmtDate(iso){ const d=new Date(iso); return d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); }
+function fmtTime(s){ const m=Math.floor(s/60), r=s%60; return m+":"+String(r).padStart(2,"0"); }
+function rankBadge(rank){
+  const cls = rank==="CBRN Master" ? "Master" : rank;
+  const span=document.createElement("span"); span.className="badge b-"+cls; span.textContent=rank.toUpperCase(); return span;
+}
+function renderLB(){
+  const lb = sortLB(loadLB()).slice(0,10);
+  const wrap=$("lbWrap"); wrap.innerHTML="";
+  if(!lb.length){ const p=document.createElement("div"); p.className="empty"; p.textContent="No scores yet - be the first on the board."; wrap.appendChild(p); return; }
+  const t=document.createElement("table");
+  t.innerHTML="<thead><tr><th>#</th><th>Name</th><th>Rank</th><th style='text-align:right'>Score</th><th>Date</th></tr></thead>";
+  const tb=document.createElement("tbody");
+  lb.forEach((r,i)=>{
+    const tr=document.createElement("tr");
+    const c=(txt,cls)=>{ const td=document.createElement("td"); if(cls) td.className=cls; td.textContent=txt; tr.appendChild(td); return td; };
+    c(i+1); c(r.name); const rt=document.createElement("td"); rt.appendChild(rankBadge(r.rank)); tr.appendChild(rt);
+    c(r.score+"/100","num"); c(fmtDate(r.date));
+    tb.appendChild(tr);
+  });
+  t.appendChild(tb); wrap.appendChild(t);
+}
+
+function rankFor(roundsPassed){ return ["Recruit","Bronze","Silver","Gold","CBRN Master"][roundsPassed]; }
+
+function startGame(){
+  const name=$("playerName").value.trim(); if(!name) return;
+  state={ name, round:0, idx:0, total:0, roundCorrect:0, roundsPassed:0, missed:[], start:Date.now(), answered:false, list:[] };
+  introRound();
+}
+function introRound(){
+  const R=ROUNDS[state.round];
+  $("introKicker").textContent="Round "+R.lvl+" of 4 - "+state.name;
+  $("introTitle").textContent=R.name;
+  $("introTitle").style.color=getComputedStyle(document.documentElement).getPropertyValue("--"+(R.cls==="Master"?"master":R.cls.toLowerCase()));
+  $("introDesc").textContent=R.desc+" Score "+PASS_MARK+"/25 to pass.";
+  state.list=shuffle(Q.filter(q=>q.l===R.lvl));
+  state.idx=0; state.roundCorrect=0;
+  show("scrIntro"); $("btnBeginRound").focus();
+}
+function renderQ(){
+  const R=ROUNDS[state.round], item=state.list[state.idx];
+  state.answered=false;
+  const overall=state.round*25+state.idx+1;
+  $("qRound").textContent=R.name+" - Question "+(state.idx+1)+"/25 - ("+overall+" of 100)";
+  $("qScore").textContent="Score "+state.total+" - This round "+state.roundCorrect;
+  $("progBar").style.width=((overall-1)/100*100)+"%";
+  $("qCat").textContent=item.c;
+  $("qText").textContent=item.q;
+  const opts=$("qOpts"); opts.innerHTML="";
+  const order=shuffle(item.a.map((t,i)=>({t,ok:i===0})));
+  order.forEach((o,i)=>{
+    const b=document.createElement("button"); b.className="opt"; b.dataset.ok=o.ok?"1":"0";
+    const k=document.createElement("span"); k.className="k"; k.textContent=String.fromCharCode(65+i);
+    const s=document.createElement("span"); s.textContent=o.t;
+    b.append(k,s); b.addEventListener("click",()=>answer(b)); opts.appendChild(b);
+  });
+  const fb=$("qFb"); fb.style.display="none"; fb.className="fb";
+  $("btnNext").classList.add("hidden");
+  show("scrQ");
+}
+function answer(btn){
+  if(state.answered) return; state.answered=true;
+  const item=state.list[state.idx], ok=btn.dataset.ok==="1";
+  [...$("qOpts").children].forEach(b=>{ b.disabled=true; if(b.dataset.ok==="1") b.classList.add("correct"); });
+  if(ok){ state.total++; state.roundCorrect++; } else { btn.classList.add("wrong"); state.missed.push(item); }
+  const fb=$("qFb"); fb.innerHTML=""; fb.className="fb"+(ok?"":" bad");
+  const h=document.createElement("b"); h.textContent= ok? "Correct" : "Not quite - correct answer: "+item.a[0];
+  const p=document.createElement("div"); p.textContent=item.e;
+  fb.append(h,p); fb.style.display="block";
+  $("qScore").textContent="Score "+state.total+" - This round "+state.roundCorrect;
+  const nb=$("btnNext"); nb.textContent = state.idx===24 ? "Round results ▸" : "Next ▸"; nb.classList.remove("hidden"); nb.focus();
+}
+function next(){
+  if(!state || !state.answered) return;
+  if(state.idx<24){ state.idx++; renderQ(); } else roundResult();
+}
+function medalEl(rank){
+  const colors={Recruit:"#5b6b7f",Bronze:"var(--bronze)",Silver:"var(--silver)",Gold:"var(--gold)","CBRN Master":"var(--master)"};
+  const d=document.createElement("div"); d.className="medal"; d.style.background=colors[rank];
+  d.textContent = rank==="CBRN Master" ? "CBRN MASTER" : rank.toUpperCase();
+  if(rank==="Recruit") d.style.color="#fff";
+  return d;
+}
+/* ===== Victory fanfare (Web Audio, no files) ===== */
+const SND_KEY = LB_KEY + ".sound";
+function soundOn(){ try{ return localStorage.getItem(SND_KEY) !== "off"; }catch(e){ return true; } }
+function setSound(on){ try{ localStorage.setItem(SND_KEY, on ? "on" : "off"); }catch(e){} }
+let _actx = null;
+function actx(){
+  if(!_actx){
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if(!AC) return null;
+    try{ _actx = new AC(); }catch(e){ return null; }
+  }
+  try{ if(_actx.state === "suspended"){ _actx.resume(); } }catch(e){}
+  return _actx;
+}
+function tone(ctx, freq, start, dur, type, peak){
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = type || "triangle";
+  o.frequency.setValueAtTime(freq, start);
+  const p = peak === undefined ? 0.16 : peak;
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(p, start + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(start); o.stop(start + dur + 0.05);
+}
+function playFanfare(kind){
+  if(!soundOn()) return;
+  let ctx=null; try{ ctx = actx(); }catch(e){ return; }
+  if(!ctx) return;
+  const t = ctx.currentTime + 0.05;
+  const N = {G4:392.00,C5:523.25,E5:659.25,G5:783.99,A5:880.00,B5:987.77,C6:1046.50,E6:1318.51,G6:1567.98};
+  if(kind === "master"){
+    const seq = [[N.C5,0,.14],[N.E5,.13,.14],[N.G5,.26,.14],[N.C6,.39,.18],
+                 [N.B5,.60,.12],[N.C6,.72,.14],[N.E6,.86,.5],[N.G6,.86,.5]];
+    seq.forEach(function(n){ tone(ctx, n[0], t+n[1], n[2], "triangle", .15); });
+    [[N.G4,0,.5],[N.C5,.5,.5],[N.G4,1.0,.6]].forEach(function(n){
+      tone(ctx, n[0]/2, t+n[1], n[2], "sine", .13); });
+    tone(ctx, N.C6, t+1.45, .9, "triangle", .12);
+    tone(ctx, N.G5, t+1.45, .9, "sine", .09);
+  } else {
+    const seq = [[N.G4,0,.12],[N.C5,.11,.12],[N.E5,.22,.12],[N.G5,.33,.34]];
+    seq.forEach(function(n){ tone(ctx, n[0], t+n[1], n[2], "triangle", .15); });
+    tone(ctx, N.C5/2, t, .5, "sine", .12);
+    tone(ctx, N.C6, t+.33, .34, "sine", .07);
+  }
+}
+function playThud(){
+  if(!soundOn()) return;
+  let ctx=null; try{ ctx = actx(); }catch(e){ return; }
+  if(!ctx) return;
+  const t = ctx.currentTime + 0.05;
+  tone(ctx, 196, t, .28, "sine", .11);
+  tone(ctx, 146.83, t+.16, .40, "sine", .10);
+}
+function updateSoundBtn(){
+  const b = document.getElementById("btnSound");
+  if(b) b.textContent = soundOn() ? "Sound: on" : "Sound: off";
+}
+
+/* ===== Victory strut animation ===== */
+function bowerSVG(x, side, delay, scale, coverall){
+  return '<g transform="translate('+x+',0) scale('+scale+')">'
+    + '<ellipse cx="0" cy="150" rx="22" ry="4" fill="#000" opacity=".28"/>'
+    + '<rect x="-11" y="112" width="9" height="38" rx="4" fill="#243span"/>'.replace("#243span","#2c3e55")
+    + '<rect x="2" y="112" width="9" height="38" rx="4" fill="#2c3e55"/>'
+    + '<g class="bower bow'+side+'" style="animation-delay:'+delay+'s">'
+    + '<rect x="-14" y="76" width="28" height="40" rx="11" fill="'+coverall+'"/>'
+    + '<rect x="-14" y="92" width="28" height="5" fill="#00000030"/>'
+    + '<circle cx="0" cy="64" r="12" fill="#e8c9a0"/>'
+    + '<path d="M-12 60 a12 12 0 0 1 24 0 z" fill="#3d4f66"/>'
+    + '<rect x="-20" y="80" width="7" height="26" rx="3" fill="'+coverall+'"/>'
+    + '<rect x="13" y="80" width="7" height="26" rx="3" fill="'+coverall+'"/>'
+    + '</g></g>';
+}
+function renderStrut(rank){
+  const host = document.getElementById("rrAnim");
+  if(!host) return;
+  const colors = {Bronze:"#cd7f32", Silver:"#c0c7d1", Gold:"#f2c14e", "CBRN Master":"#b388ff"};
+  const suit = colors[rank] || "#19c37d";
+  const confCols = [suit, "#ffffff", "#7fd1ff", "#ffd166"];
+  let conf = "";
+  for(let i=0;i<14;i++){
+    const x = 40 + i*46 + (i%3)*9;
+    const d = ((i*0.37) % 3.2).toFixed(2);
+    const c = confCols[i % confCols.length];
+    conf += '<rect class="conf" x="'+x+'" y="-6" width="6" height="9" rx="1.5" fill="'+c
+         +'" style="animation-delay:'+d+'s"/>';
+  }
+  const sparks = [[150,42],[560,36],[300,26],[430,44]].map(function(p,i){
+    return '<g class="spark" style="animation-delay:'+(i*0.4)+'s" transform="translate('+p[0]+','+p[1]+')">'
+      + '<path d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z" fill="'+suit+'"/></g>';
+  }).join("");
+
+  host.innerHTML =
+   '<div class="strutTitle">Take a bow</div>'
+   + '<svg viewBox="0 0 720 170" role="img" aria-label="A hazardous materials technician struts past bowing colleagues">'
+   + '<defs><linearGradient id="visorG" x1="0" y1="0" x2="0" y2="1">'
+   + '<stop offset="0%" stop-color="#8fd8ff"/><stop offset="100%" stop-color="#15415e"/></linearGradient></defs>'
+   + conf
+   + '<line x1="20" y1="152" x2="700" y2="152" stroke="#2a3f58" stroke-width="2"/>'
+   + sparks
+   + bowerSVG(95,  "R", 0.0,  0.80, "#4a90d9")
+   + bowerSVG(205, "R", 0.25, 0.72, "#d96a4a")
+   + bowerSVG(515, "L", 0.45, 0.72, "#6ab04c")
+   + bowerSVG(625, "L", 0.20, 0.80, "#9b59b6")
+   + '<g class="tech" transform="translate(360,0)"><g class="techBob">'
+   +   '<ellipse cx="0" cy="151" rx="30" ry="5" fill="#000" opacity=".3"/>'
+   +   '<rect x="-30" y="56" width="17" height="40" rx="8" fill="#37474f"/>'
+   +   '<rect x="-28" y="62" width="13" height="5" rx="2" fill="#78909c"/>'
+   +   '<path d="M-14 64 q-10 2 -8 12" stroke="#37474f" stroke-width="4" fill="none" stroke-linecap="round"/>'
+   +   '<g class="limb legL"><rect x="-14" y="104" width="12" height="36" rx="5" fill="'+suit+'"/>'
+   +     '<rect x="-17" y="136" width="18" height="12" rx="4" fill="#1f2d3d"/></g>'
+   +   '<g class="limb legR"><rect x="2" y="104" width="12" height="36" rx="5" fill="'+suit+'"/>'
+   +     '<rect x="-1" y="136" width="18" height="12" rx="4" fill="#1f2d3d"/></g>'
+   +   '<rect x="-20" y="60" width="40" height="50" rx="14" fill="'+suit+'"/>'
+   +   '<rect x="-20" y="92" width="40" height="6" fill="#ffffff" opacity=".65"/>'
+   +   '<rect x="-20" y="72" width="40" height="5" fill="#ffffff" opacity=".4"/>'
+   +   '<g class="limb armL"><rect x="-27" y="66" width="10" height="32" rx="5" fill="'+suit+'"/>'
+   +     '<circle cx="-22" cy="100" r="7" fill="#1f2d3d"/></g>'
+   +   '<g class="limb armR"><rect x="17" y="66" width="10" height="32" rx="5" fill="'+suit+'"/>'
+   +     '<circle cx="22" cy="100" r="7" fill="#1f2d3d"/></g>'
+   +   '<rect x="-19" y="26" width="38" height="38" rx="15" fill="'+suit+'"/>'
+   +   '<rect x="-13" y="34" width="26" height="18" rx="7" fill="url(#visorG)"/>'
+   +   '<rect x="-10" y="37" width="9" height="5" rx="2" fill="#ffffff" opacity=".55"/>'
+   +   '<rect x="-19" y="58" width="38" height="6" rx="3" fill="#00000035"/>'
+   + '</g></g></svg>';
+}
+function roundResult(){
+  const R=ROUNDS[state.round], passed=state.roundCorrect>=PASS_MARK;
+  $("rrKicker").textContent="Round "+R.lvl+" - "+R.name;
+  $("rrScore").textContent=state.roundCorrect+" / 25";
+  try{ renderStrut(passed ? rankFor(state.round+1) : null); }catch(e){}
+  try{ if(passed){ playFanfare(state.round===3 ? "master" : "round"); } else { playThud(); } }catch(e){}
+  if(!passed) document.getElementById("rrAnim").innerHTML="";
+  const m=$("rrMedal"); m.innerHTML="";
+  if(passed){
+    state.roundsPassed=state.round+1;
+    m.appendChild(medalEl(rankFor(state.roundsPassed)));
+    if(state.round<3){
+      $("rrMsg").textContent="Passed. You have earned "+rankFor(state.roundsPassed)+". Continue to Round "+(R.lvl+1)+" - "+ROUNDS[state.round+1].name+"?";
+      $("btnContinue").classList.remove("hidden"); $("btnContinue").textContent="Continue to "+ROUNDS[state.round+1].name+" ▸";
+      $("btnFinish").classList.remove("hidden");
+    } else {
+      $("rrMsg").textContent= state.total===100 ? "Perfect 100/100 at Technician and AHLS level. You are a CBRN Master." : "All 100 Technician and AHLS questions completed. You are a CBRN Master.";
+      $("btnContinue").classList.add("hidden"); $("btnFinish").textContent="See final results ▸"; $("btnFinish").classList.remove("hidden");
+    }
+  } else {
+    m.appendChild(medalEl(rankFor(state.roundsPassed)));
+    $("rrMsg").textContent="You needed "+PASS_MARK+"/25 to pass this round. Your rank stands at "+rankFor(state.roundsPassed)+". Review the missed questions and try again.";
+    $("btnContinue").classList.add("hidden"); $("btnFinish").textContent="See final results ▸"; $("btnFinish").classList.remove("hidden");
+  }
+  $("progBar").style.width=((state.round+1)*25)+"%";
+  show("scrRound");
+  (passed && state.round<3 ? $("btnContinue") : $("btnFinish")).focus();
+}
+function continueGame(){ state.round++; introRound(); }
+
+function finishGame(){
+  if(!state) return;
+  const secs=Math.round((Date.now()-state.start)/1000);
+  const rank=rankFor(state.roundsPassed);
+  const entry={name:state.name, score:state.total, rank, date:new Date().toISOString(), secs};
+  const lb=sortLB(loadLB().concat([entry])); saveLB(lb.slice(0,50));
+  const place=lb.indexOf(entry)+1;
+
+  $("endName").textContent=state.name;
+  const em=$("endMedal"); em.innerHTML=""; em.appendChild(medalEl(rank));
+  $("endScore").textContent=state.total+" / 100";
+  $("endMeta").textContent="Rounds passed: "+state.roundsPassed+" of 4 - Time "+fmtTime(secs)+" - "+fmtDate(entry.date);
+  $("endPlace").textContent= place<=10 ? "You placed #"+place+" on the Volume III Top 10 board." : "Leaderboard position #"+place+". Top 10 needs a higher score - keep training.";
+
+  const rl=$("reviewList"); rl.innerHTML="";
+  if(!state.missed.length){ const p=document.createElement("div"); p.className="empty"; p.textContent="Nothing missed at Technician and AHLS level. Outstanding."; rl.appendChild(p); }
+  state.missed.forEach(it=>{
+    const d=document.createElement("div"); d.className="rv";
+    const q=document.createElement("div"); q.className="rq"; q.textContent="["+it.c+"] "+it.q;
+    const a=document.createElement("div"); a.className="ra"; a.textContent="Correct: "+it.a[0];
+    const e=document.createElement("div"); e.className="re"; e.textContent=it.e;
+    d.append(q,a,e); rl.appendChild(d);
+  });
+  state=null;
+  show("scrEnd"); $("btnAgain").focus();
+}
+
+$("passTxt").textContent=PASS_MARK+"/25";
+$("playerName").addEventListener("input",e=>{ $("btnStart").disabled=!e.target.value.trim(); });
+$("playerName").addEventListener("keydown",e=>{ if(e.key==="Enter" && e.target.value.trim()) startGame(); });
+$("btnStart").addEventListener("click",startGame);
+$("btnBeginRound").addEventListener("click",renderQ);
+$("btnNext").addEventListener("click",next);
+$("btnContinue").addEventListener("click",continueGame);
+$("btnFinish").addEventListener("click",finishGame);
+$("btnAgain").addEventListener("click",()=>{ renderLB(); $("playerName").value=""; $("btnStart").disabled=true; show("scrStart"); $("playerName").focus(); });
+$("btnQuit").addEventListener("click",()=>{
+  const b=$("btnQuit");
+  if(b.dataset.armed){ finishGame(); delete b.dataset.armed; b.textContent="End game"; return; }
+  b.dataset.armed="1"; b.textContent="Click again to end & record";
+  setTimeout(()=>{ delete b.dataset.armed; b.textContent="End game"; },3000);
+});
+$("btnReset").addEventListener("click",()=>{
+  const b=$("btnReset");
+  if(b.dataset.armed){ saveLB([]); renderLB(); delete b.dataset.armed; b.textContent="Reset leaderboard"; return; }
+  b.dataset.armed="1"; b.textContent="Click again to erase all scores";
+  setTimeout(()=>{ delete b.dataset.armed; b.textContent="Reset leaderboard"; },3000);
+});
+document.addEventListener("keydown",e=>{
+  if($("scrQ").classList.contains("hidden")) return;
+  if(!state || state.answered){ if(e.key==="Enter"){ e.preventDefault(); next(); } return; }
+  const map={"1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3};
+  const i=map[e.key.toLowerCase()];
+  if(i!==undefined){ const b=$("qOpts").children[i]; if(b) answer(b); }
+});
+
+$("btnSound").addEventListener("click",()=>{ setSound(!soundOn()); updateSoundBtn(); try{ if(soundOn()) playFanfare("round"); }catch(e){} });
+updateSoundBtn();
+renderLB(); $("playerName").focus();
+</script>
+</body>
+</html>
