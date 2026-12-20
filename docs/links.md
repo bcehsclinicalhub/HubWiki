@@ -1,31 +1,32 @@
-# Clinical Hub Links
-
 <style>
+  .md-content__inner > h1:first-child {
+    display: none;
+  }
   .portal-fieldset {
     border: 2px solid #004B8D;
     border-radius: 12px;
-    padding: 1.25rem;
-    margin: 1.5rem 0 2rem 0;
+    padding: 1.5rem;
+    margin: 1rem 0 2rem 0;
     background-color: #f9fcff;
   }
   .portal-fieldset legend {
     font-size: 1.15rem;
     font-weight: 700;
     color: #d32f2f;
-    padding: 0 12px;
+    padding: 0 14px;
     background-color: #fff;
     margin-left: auto;
     margin-right: auto;
   }
   .portal-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+    gap: 1rem;
   }
   .portal-btn {
     background-color: #ffffff;
     color: #004B8D !important;
-    padding: 0.65rem 0.75rem;
+    padding: 0.75rem 1rem;
     border-radius: 8px;
     text-decoration: none !important;
     display: flex;
@@ -34,23 +35,22 @@
     text-align: center;
     font-weight: 700;
     font-size: 0.88rem;
-    line-height: 1.25;
+    line-height: 1.3;
     border: 2px solid #004B8D;
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     transition: all 0.15s ease;
-    min-height: 52px;
-    gap: 6px;
+    min-height: 58px;
+    gap: 8px;
   }
   .portal-btn:hover {
     background-color: #dce9f4;
     transform: translateY(-2px);
     box-shadow: 0 4px 6px rgba(0,0,0,0.12);
   }
-  @media (max-width: 900px) {
-    .portal-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 500px) {
-    .portal-grid { grid-template-columns: 1fr; }
+  @media (max-width: 600px) {
+    .portal-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
 
@@ -65,7 +65,7 @@
     <a class="portal-btn" href="https://handbook.bcehs.ca/" target="_blank">📖 Handbook</a>
     <a class="portal-btn" href="https://intranet.bcehs.ca/" target="_blank">🌐 Intranet</a>
     <a class="portal-btn" href="https://mts.bcehs.ca/Account/Login?ReturnUrl=%2F" target="_blank">☎️ Manchester</a>
-    <a class="portal-btn" href="https://careconnect.healthbc.org/" target="_blank">🏥 CareConnect :: PHSABC\user.name</a>
+    <a class="portal-btn" href="https://careconnect.healthbc.org/" target="_blank">🏥 CareConnect<br><span style="font-size:0.78rem;font-weight:500;">PHSABC\user.name</span></a>
 
     <a class="portal-btn" href="https://library.bcehs.ca/index.php" target="_blank">📚 BCAS Library</a>
     <a class="portal-btn" href="https://shop.healthcarebc.ca/phsa/BCEHS" target="_blank">📄 BCEHS SHOP</a>
@@ -94,7 +94,7 @@
   <div class="portal-grid">
     <a class="portal-btn" href="https://pcrportal.bcehs.ca/" target="_blank">🚑 Siren Portal</a>
     <a class="portal-btn" href="https://bcepos.icescape.com/icemanager/#/monitor/users" target="_blank">🩺 ICE Anywhere</a>
-    <a class="portal-btn" href="https://prd-ptms.bcehs.ca/" target="_blank">📋 PTMS | PTN Notes (EDGE ONLY!)</a>
+    <a class="portal-btn" href="https://prd-ptms.bcehs.ca/" target="_blank">📋 PTMS | PTN Notes<br><span style="font-size:0.78rem;font-weight:500;">(EDGE ONLY!)</span></a>
     <a class="portal-btn" href="https://care-ca.lifenetsystems.com/login" target="_blank">💓 LifeNet Care</a>
     <a class="portal-btn" href="https://ca.zollonline.com/home" target="_blank">📈 Zoll 12-lead</a>
   </div>
