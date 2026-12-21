@@ -37,7 +37,7 @@ nav:
   - Home: index.md
   - Paramedic Specialists: ps/index.md
   - Secondary Triage: stc/index.md
-  - Links: .md
+  - Links: links.md
 
 markdown_extensions:
   - admonition
