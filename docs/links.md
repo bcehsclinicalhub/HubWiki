@@ -34,17 +34,16 @@
     border: 1px solid #dbe4ee;
     border-left: 3.5px solid #004B8D;
     border-radius: 8px;
-    padding: 0 0.9rem;
+    padding: 0.6rem 0.85rem;
     text-decoration: none !important;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
     text-align: left;
-    height: 60px; /* Forces every single card to be the exact same height */
+    min-height: 60px;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
-    overflow: hidden;
   }
   .hub-tile:hover {
     background: #f0f7ff;
@@ -61,23 +60,17 @@
     box-shadow: 0 4px 10px rgba(200, 16, 46, 0.08);
   }
   .hub-tile-main {
-    font-size: 0.87rem;
+    font-size: 0.81rem;
     font-weight: 600;
     line-height: 1.25;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: 100%;
+    overflow-wrap: normal;
+    word-break: normal;
   }
   .hub-tile-sub {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 500;
     color: #64748b;
     line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    width: 100%;
     margin-top: 2px;
   }
   @media (max-width: 900px) {
