@@ -5,55 +5,52 @@
   }
   .hub-section {
     background: #f8fafc;
-    border: 1px solid #dbe4ee;
+    border: 1px solid #e2e8f0;
     border-radius: 12px;
-    padding: 1.25rem 1.35rem 1.45rem 1.35rem;
+    padding: 1.25rem 1.35rem 1.4rem 1.35rem;
     margin-bottom: 1.5rem;
-    box-shadow: 0 2px 8px rgba(11, 37, 69, 0.04);
   }
   .hub-section-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
     margin: 0 0 1rem 0;
-    padding-bottom: 0.6rem;
+    padding-bottom: 0.55rem;
     border-bottom: 1px solid #e2e8f0;
-    font-size: 1.05rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #004B8D;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
   }
   .hub-section-title.ps-only {
     color: #b91c1c;
   }
   .hub-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.75rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
   }
   .hub-tile {
     background: #ffffff;
     color: #0f2942 !important;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #004B8D;
+    border: 1px solid #dbe4ee;
+    border-left: 3.5px solid #004B8D;
     border-radius: 8px;
-    padding: 0.7rem 0.85rem;
+    padding: 0 0.9rem;
     text-decoration: none !important;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    text-align: center;
-    min-height: 58px;
-    gap: 0.2rem;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
+    text-align: left;
+    height: 60px; /* Forces every single card to be the exact same height */
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background-color 0.12s ease;
+    overflow: hidden;
   }
   .hub-tile:hover {
     background: #f0f7ff;
     border-color: #004B8D;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 14px rgba(0, 75, 141, 0.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(0, 75, 141, 0.09);
   }
   .hub-tile.ps-tile {
     border-left-color: #c8102e;
@@ -61,27 +58,32 @@
   .hub-tile.ps-tile:hover {
     background: #fff8f8;
     border-color: #c8102e;
-    box-shadow: 0 6px 14px rgba(200, 16, 46, 0.08);
+    box-shadow: 0 4px 10px rgba(200, 16, 46, 0.08);
   }
   .hub-tile-main {
-    font-size: 0.88rem;
-    font-weight: 700;
+    font-size: 0.87rem;
+    font-weight: 600;
     line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
   }
   .hub-tile-sub {
-    font-size: 0.73rem;
+    font-size: 0.72rem;
     font-weight: 500;
-    color: #475569;
+    color: #64748b;
     line-height: 1.2;
-    word-break: break-word;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    margin-top: 2px;
   }
-  @media (max-width: 1024px) {
-    .hub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
-  @media (max-width: 720px) {
+  @media (max-width: 900px) {
     .hub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 460px) {
+  @media (max-width: 520px) {
     .hub-grid { grid-template-columns: 1fr; }
   }
 </style>
