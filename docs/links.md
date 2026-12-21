@@ -83,10 +83,16 @@
 
 <div class="hub-links-wrap">
   <section class="hub-section">
-    <div class="hub-section-title">General Hub Links</div>
+    <div class="hub-section-title">General Links</div>
     <div class="hub-grid">
       <a class="hub-tile" href="https://login.cac1.pure.cloud/?rid=LYzI6MVxm5A25KrLGD8LmPL4EyP3Jr3Y1cKMEcbeFcY#/authenticate-adv/org/bcemergencyhealthservices" target="_blank">
         <span class="hub-tile-main">📞 Genesys Phone</span>
+      </a>
+      <a class="hub-tile" <a href="assets/CH-Genesys-QRG-Final-v2.pdf" target="_blank">
+        <span class="hub-tile-main">Genesys Guide</span>
+      </a>
+      <a class="hub-tile" <a href="assets/CH-Genesys-SOP.pdf" target="_blank">
+        <span class="hub-tile-main">Genesys SOP</span>
       </a>
       <a class="hub-tile" href="https://hubschedule.ca" target="_blank">
         <span class="hub-tile-main">📅 Hub Schedule</span>
@@ -101,6 +107,7 @@
       <a class="hub-tile" href="https://handbook.bcehs.ca/" target="_blank">
         <span class="hub-tile-main">📖 Handbook</span>
       </a>
+      
       <a class="hub-tile" href="https://intranet.bcehs.ca/" target="_blank">
         <span class="hub-tile-main">🌐 Intranet</span>
       </a>
