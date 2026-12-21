@@ -114,7 +114,6 @@
       </a>
       <a class="hub-tile" href="https://careconnect.healthbc.org/" target="_blank">
         <span class="hub-tile-main">🏥 CareConnect</span>
-        <span class="hub-tile-sub">PHSABC\user.name</span>
       </a>
 
       <a class="hub-tile" href="https://library.bcehs.ca/index.php" target="_blank">
@@ -166,7 +165,7 @@
         <span class="hub-tile-main">🔑 PHSA ID PASS reset</span>
       </a>
       <a class="hub-tile" href="https://teams.microsoft.com/l/entity/1c4340de-2a85-40e5-8eb0-4f295368978b/_djb2_msteams_prefix_2948418785?context=%7B%22channelId%22%3A%2219%3Ae-ESprq2OTJno3Emdq3P4ypKIGlG2O7p7xfArivNQ-01%40thread.tacv2%22%7D&tenantId=6fdb5200-3d0d-4a8a-b036-d3685e359adc" target="_blank">
-        <span class="hub-tile-main">📊 STC / LAPN Dashboard</span>
+        <span class="hub-tile-main">📊 STC Dashboard</span>
       </a>
     </div>
   </section>
@@ -181,14 +180,13 @@
         <span class="hub-tile-main">🩺 ICE Anywhere</span>
       </a>
       <a class="hub-tile ps-tile" href="https://prd-ptms.bcehs.ca/" target="_blank">
-        <span class="hub-tile-main">📋 PTMS | PTN Notes</span>
-        <span class="hub-tile-sub">EDGE ONLY!</span>
+        <span class="hub-tile-main">📋 PTMS Notes</span>
       </a>
       <a class="hub-tile ps-tile" href="https://care-ca.lifenetsystems.com/login" target="_blank">
-        <span class="hub-tile-main">💓 LifeNet Care</span>
+        <span class="hub-tile-main">💓 LifeNET</span>
       </a>
       <a class="hub-tile ps-tile" href="https://ca.zollonline.com/home" target="_blank">
-        <span class="hub-tile-main">📈 Zoll 12-lead</span>
+        <span class="hub-tile-main">📈 Zoll</span>
       </a>
     </div>
   </section>
