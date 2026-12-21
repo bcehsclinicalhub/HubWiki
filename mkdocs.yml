@@ -1,5 +1,5 @@
 site_name: Clinical Hub WiKi
-site_url: https://tango.bcehsclinicalhub.ca/
+site_url: https://bcehsclinicalhub.ca/
 use_directory_urls: true
 
 theme:
