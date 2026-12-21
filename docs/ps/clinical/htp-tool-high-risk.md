@@ -34,8 +34,8 @@ The following results are based on answering **YES** to any one of the first thr
   <div class="status-card card-red">
     <h4>Action:</h4>
     <p>A) Place <strong>WAIT</strong> on event for further evaluation.</p>
-    <p>B) Alert Provincial Operations Manager of <strong>HIGH-RISK</strong> patient identified (604-828-4510).</p>
-    <p>C) Provincial Operations Manager to alert IDCT Manager on call and Medical Health Officer as appropriate.</p>
+    <p>B) Alert POM of <strong>HIGH-RISK</strong> patient identified (604-828-4510).</p>
+    <p>C) Contact EPOS AND MHO to decide on IDCT activation decision.</p>
   </div>
 
 
@@ -53,7 +53,9 @@ The following results are based on answering **YES** to any one of the first thr
 
 **1. Suspected or confirmed exposure to High Threat Pathogen**
 
-❑ Has the patient had direct contact with a living or deceased person who is suspected or confirmed to have a known High Threat Pathogen? Known HTPs include Lassa Fever, Marburg Virus, Ebola Virus Disease, Crimean Congo Hemorrhagic Fever and Middle East Respiratory Syndrome.
+❑ Has the patient had direct contact with a living or deceased person who is suspected or confirmed to have a known High Threat Pathogen?
+
+❑ Known HTPs include Lassa Fever, Marburg Virus, Ebola Virus Disease, Crimean Congo Hemorrhagic Fever and Middle East Respiratory Syndrome.
 
 **2. High risk travel history based on public health intelligence?**
 
@@ -67,7 +69,7 @@ The following results are based on answering **YES** to any one of the first thr
 
 **4. Suspected or confirmed exposure to known infectious disease (not high threat pathogen)?**
 
-❑ Review Public Health Agency of Canada Known Infectious Diseases and Conditions. [Jump to HTP References](#references).
+❑ Review [Public Health Agency of Canada Known Infectious Diseases and Conditions](https://www.canada.ca/en/public-health/services/infectious-diseases.html){:target="_blank .external-link}
 
 **5. Transmission likely via casual (droplet/aerosol) contact?**
 
@@ -103,8 +105,6 @@ The following results are based on answering **YES** to any one of the first thr
 ## References
 
 [Public Health Agency of Canada Known Diseases and Conditions](https://www.canada.ca/en/public-health/services/diseases.html){:target="_blank .external-link}
-
-[Public Health Agency of Canada Known Infectious Diseases and Conditions](https://www.canada.ca/en/public-health/services/infectious-diseases.html){:target="_blank .external-link}
 
 [Government of Canada Travel Health Notices](https://travel.gc.ca/travelling/health-safety/travel-health-notices){:target="_blank .external-link}
 

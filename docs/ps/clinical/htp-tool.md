@@ -22,10 +22,10 @@ keywords:
 
 # High Threat Pathogen Tool<br>
 
-The High Threat Pathogen Assessment Card is intended for use by BCEHS Paramedic Specialists when screening prehospital patients for risk factors that may require activation / notification of the BCEHS Infectious Disease Care Team (IDCT).  
+The High Threat Pathogen Assessment Card is intended for use by BCEHS Paramedic Specialists when screening prehospital patients for risk factors that may require activation of the BCEHS Infectious Disease Care Team (IDCT).  
 
 
-Within the assessment card, patients will be stratified as **No Risk, Low Risk**, or **High Risk** based on their clinical presentation, travel history, and care requirements per the BCEHS/BCCDC EVD Transportation Policy.  
+Within the assessment card, patients will be stratified as **No Risk-Low Risk**, or **High Risk** based on their clinical presentation, travel history, and care requirements per the BCEHS/BCCDC EVD Transportation Policy.  
 
 ## Initial Questions
 
@@ -47,7 +47,9 @@ Within the assessment card, patients will be stratified as **No Risk, Low Risk**
 
 **1. Suspected or confirmed exposure to High Threat Pathogen**
 
-Has the patient had direct contact with a living or deceased person who is suspected or confirmed to have a known High Threat Pathogen? Known HTPs include Lassa Fever, Marburg Virus, Ebola Virus Disease, Crimean Congo Hemorrhagic Fever and Middle East Respiratory Syndrome.
+❑ Has the patient had direct contact with a living or deceased person who is suspected or confirmed to have a known High Threat Pathogen?
+
+❑ Known HTPs include Lassa Fever, Marburg Virus, Ebola Virus Disease, Crimean Congo Hemorrhagic Fever and Middle East Respiratory Syndrome.
 
 **2. High risk travel history based on public health intelligence?**
 
@@ -61,7 +63,7 @@ Has the patient had direct contact with a living or deceased person who is suspe
 
 **4. Suspected or confirmed exposure to known infectious disease (not high threat pathogen)?**
 
-❑ Review Public Health Agency of Canada Known Infectious Diseases and Conditions. [Jump to HTP References](#references).
+❑ Review [Public Health Agency of Canada Known Infectious Diseases and Conditions](https://www.canada.ca/en/public-health/services/infectious-diseases.html){:target="_blank .external-link}
 
 **5. Transmission likely via casual (droplet/aerosol) contact?**
 
@@ -97,8 +99,6 @@ Has the patient had direct contact with a living or deceased person who is suspe
 ## References
 
 [Public Health Agency of Canada Known Diseases and Conditions](https://www.canada.ca/en/public-health/services/diseases.html){:target="_blank .external-link}
-
-[Public Health Agency of Canada Known Infectious Diseases and Conditions](https://www.canada.ca/en/public-health/services/infectious-diseases.html){:target="_blank .external-link}
 
 [Government of Canada Travel Health Notices](https://travel.gc.ca/travelling/health-safety/travel-health-notices){:target="_blank .external-link}
 
