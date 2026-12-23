@@ -5,14 +5,6 @@
 
 ---
 
-## ⚡ Quick Links
-!!! info "Quick Navigation"
-    * [HIGH THREAT PATHOGEN TOOL](clinical/htp-tool/)
-    * [IDCT Activation](clinical/htp-idct)
-    * [HazMat/ HRH Tracking Tool](operational/BCEHS-CBRNE-HRH-Call-Tracker_DB.html){:target="_blank"}
-
----
-
 ## 🚑 Categories
 
 | Section | Description | Link |
@@ -24,11 +16,11 @@
 
 ## ⚠️ Critical Alerts
 !!! danger "IDCT Updated"
-    **DEC 20, 2026**: The HTP screening tool AND IDCT Activation Threshold Guidance have been updated. The goal has been to create a workflow that is logical, easy to follow, and clearly outlines roles and steps when one of these calls is identified. See links above.
+    **DEC 22, 2026**: FOR ALL possible IDCT activations and HTP decision support tools, please refer strictly to the [BCEHS IDCT Activation Threshold page](clinical/htp-idct). This will support you in decision making and when to activate EPOS and MHO.
 
 
 ## ⚕️ Important Updates
 !!! warning "Latest Clinical & Operational Updates"
-    * **July 24, 2026 | High Threat Pathogen Tool:** The HTP screening tool, previously available in MTS, is now in the Hub Wiki site.[Find it here →](clinical/htp-tool/)
-    * **July 14, 2026 | Lone Responder Check-Ins:** BCEHS paramedics and other employees have an increased risk of harm when working alone or in isolation, due to limitations in getting help. Safety check-in procedure for both crews and lone responders have been updated [More Info on Intranet →](https://intranet.bcehs.ca/mlink/post/Mzk1OQ){:target="_blank"}
-    * **March 20, 2026 | Fraser Region Updates:** Trauma Services, Pediatric Mental Health Services & Stroke Services have been updated. [Read the details on the Intranet →](https://intranet.bcehs.ca/mlink/post/NDA2NQ){:target="_blank"}
+    * **Dec 30, 2026 | Hazmat/ HRH Tracking tool:** Quick and easy page to track all HRH and HazMat related consults the PS was involve in. Takes 30seconds to add details and allows us to track the number of these events each month. [Find it here →](operational/BCEHS-CBRNE-HRH-Call-Tracker_DB.html){:target="_blank"}
+    * **Nov 26, 2026 | Hypothermia Triage Process:** As we head into the colder months, take a moment to refresh your knowledge of the Hypothermia Triage Process. [More Info on Intranet →](https://intranet.bcehs.ca/mlink/post/NDc0Ng){:target="_blank"}
+    * **Nov 25, 2026 | Cancellation of Auto-Launch Air Assets:** All license levels attending trauma incidents or other auto-launch events are required to contact the paramedic specialist (PS) desk before cancelling an air asset. [Read more here →](https://intranet.bcehs.ca/mlink/post/NDc0Ng){:target="_blank"}

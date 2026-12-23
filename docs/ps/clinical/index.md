@@ -31,9 +31,6 @@
 <div class="index-grid">
     <a href="hfnc-airvo2/">HFNC AIRVO2</a>
 </div>
-<div class="index-grid">
-    <a href="htp-tool/">High Threat Pathogen Tool</a>
-</div>
 
 ## I
 <div class="index-grid">
