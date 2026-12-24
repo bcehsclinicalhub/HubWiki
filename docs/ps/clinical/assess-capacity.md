@@ -1,5 +1,5 @@
 ---
-title: BCEHS Determining Capacity and Consent — Assessing Decision-Specific Capacity
+title: Determining Capacity and Consent — Assessing Decision-Specific Capacity
 policy_id: 
 version: 1.0
 status: Active
@@ -134,13 +134,7 @@ Choose ONE option based on finding
 
 ---
 
-## If the Patient Is Incapable
-
-<div style="text-align: center; margin: 20px 0;">
-  <img src="../images/incapable-flowchart.png" alt="If the Patient Is Incapable Flowchart" style="max-width: 100%; border: 1px solid #d5dde6; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);" />
-</div>
-
-### Decision Workflow
+## If the Patient Is Incapable - Decision Workflow
 
 !!! info "1. Identify Legal Authority"
     **Is there an existing legal authority to make a decision for the patient?**
@@ -177,3 +171,7 @@ Choose ONE option based on finding
     - Risk assessment
     - Advice given
     - Safety netting
+
+<div style="text-align: center; margin: 20px 0;">
+  <img src="../images/incapable-flowchart.png" alt="If the Patient Is Incapable Flowchart" style="max-width: 100%; border: 1px solid #d5dde6; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);" />
+</div>
