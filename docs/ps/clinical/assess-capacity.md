@@ -137,7 +137,7 @@ Choose ONE option based on finding
 ## If the Patient Is Incapable
 
 <div style="text-align: center; margin: 20px 0;">
-  <img src="../assets/incapable-flowchart.png" alt="If the Patient Is Incapable Flowchart" style="max-width: 100%; border: 1px solid #d5dde6; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);" />
+  <img src="../images/incapable-flowchart.png" alt="If the Patient Is Incapable Flowchart" style="max-width: 100%; border: 1px solid #d5dde6; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.06);" />
 </div>
 
 ### Decision Workflow
