@@ -5,8 +5,13 @@
 
 ## A
 <div class="index-grid">
+    <a href="assess-capacity/">Assessing Decision-Specific Capacity</a>
+</div>
+
+<div class="index-grid">
     <a href="autism-tip-sheet/">Autism Tip Sheet</a>
 </div>
+
 
 ## B
 <div class="index-grid">
