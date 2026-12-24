@@ -10,20 +10,20 @@ owner: Clinical Hub
 category: Clinical
 
 tags:
-  - Clinical
-  - Capacity
-  - Consent
-  - DST
+- Clinical
+- Capacity
+- Consent
+- DST
 
 keywords:
-  - Capacity
-  - Consent
-  - UARC
-  - Incapable
-  - TSDM
-  - EPOS
-  - Refusal
-  - Decision-Specific
+- Capacity
+- Consent
+- UARC
+- Incapable
+- TSDM
+- EPOS
+- Refusal
+- Decision-Specific
 ---
 
 # BCEHS Determining Capacity and Consent<br> <span style="font-size: 0.8em; font-style: italic;">Assessing Decision-Specific Capacity</span>
@@ -55,16 +55,16 @@ This guideline assists Paramedic Specialists and EPOS physicians in determining 
 ## 3. Confirm the following
 
 !!! warning "Confirmation Checklist"
-    * **☐ Voluntary** – Consent must be voluntary and obtained without fraud or misrepresentation
-    * **☐ Informed** – The patient should be informed of:
-        * ☐ Their condition and the reason transport or treatment is being proposed
-        * ☐ The nature of the proposed health care
-        * ☐ Risks and benefits associated with treatment and/or transport, and the risks of refusing treatment/transport
-        * ☐ Alternative options
-        * ☐ An opportunity to ask questions and receive answers
-    * **☐ Relevant** – Ensure consent or refusal is relevant to the proposed treatment or transport
-    * **☐ Capacity** – Confirm that the patient has capacity to make the decision to consent or refuse
-    * **☐ Advice** – Provide safeguarding advice
+    **☐ Voluntary** – Consent must be voluntary and obtained without fraud or misrepresentation<br>
+    **☐ Informed** – The patient should be informed of:<br>
+    <span style="display: inline-block; margin-left: 1.5rem;">☐ Their condition and the reason transport or treatment is being proposed</span><br>
+    <span style="display: inline-block; margin-left: 1.5rem;">☐ The nature of the proposed health care</span><br>
+    <span style="display: inline-block; margin-left: 1.5rem;">☐ Risks and benefits associated with treatment and/or transport, and the risks of refusing treatment/transport</span><br>
+    <span style="display: inline-block; margin-left: 1.5rem;">☐ Alternative options</span><br>
+    <span style="display: inline-block; margin-left: 1.5rem;">☐ An opportunity to ask questions and receive answers</span><br>
+    **☐ Relevant** – Ensure consent or refusal is relevant to the proposed treatment or transport<br>
+    **☐ Capacity** – Confirm that the patient has capacity to make the decision to consent or refuse<br>
+    **☐ Advice** – Provide safeguarding advice
 
 ---
 
@@ -98,23 +98,23 @@ This guideline assists Paramedic Specialists and EPOS physicians in determining 
 
 ## 5. Capacity finding
 
-<p class="decision-label">
+<p class="decision-label" style="color: #163a6b;">
 ⬇️<br>
 Choose ONE option based on finding
 </p>
 
 <div class="decision-grid">
 
-  <div class="decision-card standard-card">
-    <h3>CAPABLE</h3>
-    <p>PS advises the crew to respect the refusal and provide follow-up guidance and safety netting.</p>
+  <div class="decision-card" style="background-color: #eef5ec; border-left: 8px solid #1b732d;">
+    <h3 style="color: #1b732d;">CAPABLE</h3>
+    <p style="color: #1b2330;">PS advises the crew to respect the refusal and provide follow-up guidance and safety netting.</p>
   </div>
 
-  <div class="decision-card activate-card">
-    <h3>SUSPECTED INCAPABLE OR UNCERTAIN</h3>
-    <p>PS brings in EPOS for collaborative discussion to determine capacity using the above criteria.</p>
-    <hr style="margin: 12px 0; border: 0; border-top: 1px solid rgba(0,0,0,0.1);">
-    <p><strong>If incapable, see the workflow below.</strong></p>
+  <div class="decision-card" style="background-color: #fdf0db; border-left: 8px solid #9c5700;">
+    <h3 style="color: #9c5700;">SUSPECTED INCAPABLE OR UNCERTAIN</h3>
+    <p style="color: #1b2330;">PS brings in EPOS for collaborative discussion to determine capacity using the above criteria.</p>
+    <hr style="margin: 12px 0; border: 0; border-top: 1px solid rgba(156, 87, 0, 0.2);">
+    <p style="color: #9c5700;"><strong>If incapable, see the workflow below.</strong></p>
   </div>
 
 </div>
@@ -124,13 +124,13 @@ Choose ONE option based on finding
 ## 6. Documentation
 
 !!! success "Required Documentation"
-    * ☐ Risks explained
-    * ☐ Questions answered
-    * ☐ Alternative options discussed
-    * ☐ Capacity assessment and finding
-    * ☐ Type of authority used, if not the patient (Committee, SDM, TSDM, etc.)
-    * ☐ Risk assessment
-    * ☐ Advice given
+    ☐ Risks explained<br>
+    ☐ Questions answered<br>
+    ☐ Alternative options discussed<br>
+    ☐ Capacity assessment and finding<br>
+    ☐ Type of authority used, if not the patient (Committee, SDM, TSDM, etc.)<br>
+    ☐ Risk assessment<br>
+    ☐ Advice given
 
 ---
 
@@ -145,35 +145,35 @@ Choose ONE option based on finding
 !!! info "1. Identify Legal Authority"
     **Is there an existing legal authority to make a decision for the patient?**
 
-    * **YES:**
-        * **Applicable advance directive** ➡️ Follow the advance directive
-        * **Committee of person exists** ➡️ Contact committee
-        * **Representative (RA s. 7 / s. 9)** ➡️ Confirm agreement covers the situation; contact representative
-        * **Identify TSDM** ➡️ Contact TSDM
-    * **NO:**
-        * Identify TSDM ➡️ If **No TSDM available** ➡️ High-risk refusal (Mandatory PS / EPOS consult)
+    - **YES:**
+      - **Applicable advance directive** ➡️ Follow the advance directive
+      - **Committee of person exists** ➡️ Contact committee
+      - **Representative (RA s. 7 / s. 9)** ➡️ Confirm agreement covers the situation; contact representative
+      - **Identify TSDM** ➡️ Contact TSDM
+    - **NO:**
+      - Identify TSDM ➡️ If **No TSDM available** ➡️ High-risk refusal (Mandatory PS / EPOS consult)
 
 !!! warning "2. Request Decision"
     Explain the situation and need for transport:
-    * Risks / benefits
-    * Alternatives
-    * Safety netting
-    * **Request decision**
+    - Risks / benefits
+    - Alternatives
+    - Safety netting
+    - **Request decision**
 
 !!! danger "3. Risk Assessment & Intervention"
     **Risk of serious or imminent harm?**
 
-    * **NO** ➡️ **Respect refusal – do not transport** ➡️ Provide follow-up guidance and safety netting
-    * **YES** ➡️ **Urgent?**
-        * **YES** ➡️ **High-risk refusal** (Mandatory PS / EPOS consult) ➡️ EPOS directs transport OR EPOS directs other action
-        * **NO** ➡️ **Consider PS / EPOS consult** ➡️ EPOS directs transport OR EPOS directs other action
+    - **NO** ➡️ **Respect refusal – do not transport** ➡️ Provide follow-up guidance and safety netting
+    - **YES** ➡️ **Urgent?**
+      - **YES** ➡️ **High-risk refusal** (Mandatory PS / EPOS consult) ➡️ EPOS directs transport OR EPOS directs other action
+      - **NO** ➡️ **Consider PS / EPOS consult** ➡️ EPOS directs transport OR EPOS directs other action
 
 !!! note "4. Transport in the Patient's Best Interest"
     Minimal necessary measures (e.g., distraction, encouragement, mechanical restraint, up to pharmacological restraint)
 
 !!! success "5. Documentation"
-    * Capacity assessment and finding
-    * Type of authority used (if not the patient)
-    * Risk assessment
-    * Advice given
-    * Safety netting
+    - Capacity assessment and finding
+    - Type of authority used (if not the patient)
+    - Risk assessment
+    - Advice given
+    - Safety netting

@@ -5,7 +5,7 @@
 
 ## A
 <div class="index-grid">
-    <a href="assess-capacity/">Assessing Decision-Specific Capacity</a>
+    <a href="assess-capacity/">Assessing Capacity</a>
 </div>
 
 <div class="index-grid">
