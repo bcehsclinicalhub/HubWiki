@@ -26,7 +26,7 @@ keywords:
 - Decision-Specific
 ---
 
-# BCEHS Determining Capacity and Consent<br> <span style="font-size: 0.8em; font-style: italic;">Assessing Decision-Specific Capacity</span>
+# Determining Capacity and Consent<br> <span style="font-size: 0.8em; font-style: italic;">Assessing Decision-Specific Capacity</span>
 
 ## Purpose
 
