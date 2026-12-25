@@ -367,7 +367,7 @@ Symptoms typically begin **2–21 days** after exposure.
 
 ## References
 
-<a href="/ps/clinical/images/MHO-phone-numbers.docx" target="_blank">MHO Phone Directory</a>
+<a href="/ps/clinical/images/MHO-phone-numbers.pdf" target="_blank">MHO Phone Directory</a>
 
 <a href="/ps/clinical/images/evd-picto.png" target="_blank">Ebola Virus Disease Infographic</a>
 
