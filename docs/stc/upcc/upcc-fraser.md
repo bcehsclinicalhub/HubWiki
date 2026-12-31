@@ -26,7 +26,7 @@ keywords:
 ??? note "Click to view details" 
     ### **Weekday Hours**
     0900-2000
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-2000
     ### **Address**
     2692 Clearbrook Rd, Abbotsford
@@ -65,7 +65,7 @@ keywords:
 ??? note "Click to view details"
     ### **Weekday Hours**
     1700-2100
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     1400-2000 (Sat)
     1200-1800 (Sun)
     ### **Address**
@@ -105,7 +105,7 @@ keywords:
 ??? note "Click to view details"
     ### **Weekday Hours**
     1200-2000
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-1600
     ### **Address**
     7955 Evans Rd, Chilliwack
@@ -140,11 +140,89 @@ keywords:
 
     **Pain (Advil/ Tylenol)**: ✅ YES
 
+## Cloverdale
+??? note "Click to view details"
+    ### **Weekday Hours**
+    0900-2000
+    ### **Weekend Hours**
+    0900-2000
+    ### **Address**
+    5711 176a St, Surrey
+    ### **Other Details**
+    n/a
+    ### **Primary Phone**
+    604-572-2636
+    ### **Alternate Phone**
+    236-632-1065
+    ### **Scheduled Appointments**
+    ✅ YES
+    ### **Services Available**
+    **Lab**: ✅ YES
+
+    **X-Ray**: ❌ No
+
+    **ECG**: ❌ No
+
+    **Bladder Scan/Cath Care**: ✅ YES
+
+    **Casting**: ❌ No
+
+    **Sutures**: ✅ YES
+
+    **Slit Lamp**: ❌ No
+
+    **IVs**: ❌ No
+
+    **IV ABx**: ❌ No
+
+    **Social Work**: ✅ YES
+
+    **Pain (Advil/ Tylenol)**: ✅ YES
+
+## Langley
+??? note "Click to view details"
+    ### **Weekday Hours**
+    0900-2000
+    ### **Weekend Hours**
+    0900-2000
+    ### **Address**
+    #202-20434 64 Ave, Langley
+    ### **Other Details**
+    n/a
+    ### **Primary Phone**
+    604-572-2636 (Shared referral w/ Cloverdale)
+    ### **Alternate Phone**
+    604-514-7477
+    ### **Scheduled Appointments**
+    ✅ YES
+    ### **Services Available**
+    **Lab**: ✅ YES
+
+    **X-Ray**: ❌ No
+
+    **ECG**: ❌ No
+
+    **Bladder Scan/Cath Care**: ✅ YES
+
+    **Casting**: ❌ No
+
+    **Sutures**: ✅ YES
+
+    **Slit Lamp**: ❌ No
+
+    **IVs**: ❌ No
+
+    **IV ABx**: ❌ No
+
+    **Social Work**: ✅ YES
+
+    **Pain (Advil/ Tylenol)**: ✅ YES
+
 ## Metrotown
 ??? note "Click to view details"
     ### **Weekday Hours**
     0900-2000
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-2000
     ### **Address**
     102-4555 Kingsway, Burnaby
@@ -183,7 +261,7 @@ keywords:
 ??? note "Click to view details"
     ### **Weekday Hours**
     1200-2000
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-2000
     ### **Address**
     304 32555 London Ave, Mission
@@ -218,11 +296,50 @@ keywords:
 
     **Pain (Advil/ Tylenol)**: ✅ YES
 
+## Port Coquitlam
+??? note "Click to view details"
+    ### **Weekday Hours**
+    0900-2000
+    ### **Weekend Hours**
+    0900-2000
+    ### **Address**
+    #150-820 Village Dr, Port Coquitlam
+    ### **Other Details**
+    n/a
+    ### **Primary Phone**
+    604-587-7853
+    ### **Alternate Phone**
+    236-332-5383
+    ### **Scheduled Appointments**
+    ✅ YES
+    ### **Services Available**
+    **Lab**: ✅ YES
+
+    **X-Ray**: ❌ No
+
+    **ECG**: ❌ No
+
+    **Bladder Scan/Cath Care**: ✅ YES
+
+    **Casting**: ❌ No
+
+    **Sutures**: ✅ YES
+
+    **Slit Lamp**: ❌ No
+
+    **IVs**: ❌ No
+
+    **IV ABx**: ❌ No
+
+    **Social Work**: ✅ YES
+
+    **Pain (Advil/ Tylenol)**: ✅ YES
+
 ## Port Moody
 ??? note "Click to view details"
     ### **Weekday Hours**
     0900-2000
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-2000
     ### **Address**
     3105 Murray St, Port Moody
@@ -261,7 +378,7 @@ keywords:
 ??? note "Click to view details"
     ### **Weekday Hours**
     0900-2000
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-2000
     ### **Address**
     121-11900 Haney Pl, Maple Ridge
@@ -300,7 +417,7 @@ keywords:
 ??? note "Click to view details"
     ### **Weekday Hours**
     1400-2100
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-2100
     ### **Address**
     6830 King George Blvd, Surrey
@@ -335,11 +452,50 @@ keywords:
 
     **Pain (Advil/ Tylenol)**: ✅ YES
 
+## South Surrey
+??? note "Click to view details"
+    ### **Weekday Hours**
+    0900-2000
+    ### **Weekend Hours**
+    0900-2000
+    ### **Address**
+    #120-1711 152 St, Surrey
+    ### **Other Details**
+    n/a
+    ### **Primary Phone**
+    604-587-7872
+    ### **Alternate Phone**
+    236-632-5693
+    ### **Scheduled Appointments**
+    ✅ YES
+    ### **Services Available**
+    **Lab**: ✅ YES
+
+    **X-Ray**: ❌ No
+
+    **ECG**: ❌ No
+
+    **Bladder Scan/Cath Care**: ✅ YES
+
+    **Casting**: ❌ No
+
+    **Sutures**: ✅ YES
+
+    **Slit Lamp**: ❌ No
+
+    **IVs**: ❌ No
+
+    **IV ABx**: ❌ No
+
+    **Social Work**: ✅ YES
+
+    **Pain (Advil/ Tylenol)**: ✅ YES    
+
 ## Surrey-Whalley
 ??? note "Click to view details"
     ### **Weekday Hours**
     0900-2100
-    ### **Weekdend Hours**
+    ### **Weekend Hours**
     0900-2100
     ### **Address**
     G2-9639 137A St, Surrey
@@ -380,4 +536,5 @@ keywords:
 
 | Version | Date | Changes | Author |
 |--------|------|---------|--------|
+| 1.1 | 2026-12-29 | Added 4 sites | Clinical Hub |
 | 1.0 | 2026-05-01 | Initial version | Clinical Hub |
