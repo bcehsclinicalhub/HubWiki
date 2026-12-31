@@ -186,7 +186,7 @@ keywords:
     ### **Weekend Hours**
     0900-2000
     ### **Address**
-    #202-20434 64 Ave, Langley
+    202-20434 64 Ave, Langley
     ### **Other Details**
     n/a
     ### **Primary Phone**
@@ -264,7 +264,7 @@ keywords:
     ### **Weekend Hours**
     0900-2000
     ### **Address**
-    304 32555 London Ave, Mission
+    304-32555 London Ave, Mission
     ### **Other Details**
     n/a
     ### **Primary Phone**
@@ -303,7 +303,7 @@ keywords:
     ### **Weekend Hours**
     0900-2000
     ### **Address**
-    #150-820 Village Dr, Port Coquitlam
+    150-820 Village Dr, Port Coquitlam
     ### **Other Details**
     n/a
     ### **Primary Phone**
@@ -459,7 +459,7 @@ keywords:
     ### **Weekend Hours**
     0900-2000
     ### **Address**
-    #120-1711 152 St, Surrey
+    120-1711 152 St, Surrey
     ### **Other Details**
     n/a
     ### **Primary Phone**
